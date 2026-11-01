@@ -8,6 +8,7 @@ const converter = require('../lib/converter');
 const { sendButtons } = require('gifted-btns');
 
 const NEWSLETTER_JID = '120363431975418506@newsletter';
+const CHANNEL_LINK = 'https://whatsapp.com/channel/120363431975418506';
 const audioDir = path.join(__dirname, '../data/menu-voice');
 let lastAudio = null;
 
@@ -115,7 +116,10 @@ await conn.sendPresenceUpdate('composing', from);
 ╰─────────────────╯
 ${menuSections}
 
-«🎀 Powered By QUEEN🦋`;»
+📢 *Join Our Channel:*
+${CHANNEL_LINK}
+
+«🎀 Powered By QUEEN🦋»`;
 
     const defaultMenuImage = 'https://files.catbox.moe/15j4gb.jpg';
     let imageToUse = defaultMenuImage;
