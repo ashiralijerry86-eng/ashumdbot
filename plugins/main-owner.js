@@ -12,7 +12,7 @@ cmd({
   filename: __filename
 }, async (conn, mek, m, { from, userConfig }) => {
   try {
-    const OWNER_NUMBER = userConfig?.OWNER_NUMBER || config.OWNER_NUMBER || "923147385565";
+    const OWNER_NUMBER = userConfig?.OWNER_NUMBER || config.OWNER_NUMBER || "923199047305";
     const OWNER_NAME = userConfig?.OWNER_NAME || config.OWNER_NAME || "QUEEN";
     const TEAM_NAME = "QUEEN-MD TEAM";
 
