@@ -8,7 +8,7 @@ const contextInfo = {
   forwardingScore: 999,
   isForwarded: true,
   forwardedNewsletterMessageInfo: {
-    newsletterJid: '120363431481085222@newsletter',
+    newsletterJid: '120363429017707564@newsletter',
     newsletterName: "𝐐𝐔𝐄𝐄𝐍-𝐌𝐃",
     serverMessageId: Date.now()
   }
