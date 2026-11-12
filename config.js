@@ -70,18 +70,18 @@ const config = {
 
     BOT_NAME: '𝙌𝙐𝙀𝙀𝙉-𝗠𝗗',
     OWNER_NAME: '𝙌𝙐𝙀𝙀𝙉🦋',
-    OWNER_NUMBER: '923147385565',
-    DEV: '923147385565',
+    OWNER_NUMBER: '923199047305',
+    DEV: '923199047305',
     BOT_IMAGE: 'https://files.catbox.moe/33a8lk.jpg',
     CONNECT_MSG_IMAGE: 'https://files.catbox.moe/33a8lk.jpg',
-    NEWSLETTER_JID: '120363431481085222@newsletter',
+    NEWSLETTER_JID: '120363429017707564@newsletter',
     NEWSLETTER_NAME: '𝙌𝙐𝙀𝙀𝙉-MD',
 
     MAX_RETRIES: 50,
     OTP_EXPIRY: 300000,
     BANNED: [],
     SUDO: [
-        "923147385565@s.whatsapp.net"
+        "923199047305@s.whatsapp.net"
     ],
 
     DEFAULT_SETTINGS: {
@@ -120,8 +120,8 @@ const config = {
 
         VERSION: '10.1.0 Bᴇᴛᴀ',
         OWNER_NAME: '𝙌𝙐𝙀𝙀𝙉🦋',
-        OWNER_NUMBER: '923147385565',
-        DEV: '923147385565',
+        OWNER_NUMBER: '923199047305',
+        DEV: '923199047305',
         DESCRIPTION: '> *ᴘᴏᴡᴇʀᴇᴅ ʙʏ 𝙌𝙐𝙀𝙀𝙉🦋 🍷*',
         STICKER_NAME: '.  ̶͟ ̶̽ ̶͟ ̶͟ ͟𝐐𝐔𝐄𝐄𝐍🦋⸼˺┇🌸• ⑅⃝⃕͜➳ᷝ͢•ⷨ',
         MODE: 'public',
@@ -129,7 +129,7 @@ const config = {
         BOT_NAME: '𝙌𝙐𝙀𝙀𝙉-MD',
         BOT_IMAGE: 'https://files.catbox.moe/33a8lk.jpg',
         CONNECT_MSG_IMAGE: 'https://files.catbox.moe/33a8lk.jpg',
-        NEWSLETTER_JID: '120363431481085222@newsletter',
+        NEWSLETTER_JID: '120363429017707564@newsletter',
         NEWSLETTER_NAME: '𝙌𝙐𝙀𝙀𝙉-MD',
 
         REACT_EMOJIS: ['😂', '❤️', '🔥', '👏', '😮', '😢', '🤣', '👍', '🎉', '🤔', '🙏', '😍', '😊', '🥰', '💕', '🤩', '✨', '😎', '🥳', '🙌'],
@@ -137,7 +137,7 @@ const config = {
 
         BANNED: [],
         SUDO: [
-            "923147385565@s.whatsapp.net"
+            "923199047305@s.whatsapp.net"
         ]
     }
 };
