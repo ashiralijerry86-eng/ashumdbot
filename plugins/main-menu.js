@@ -1,6 +1,3 @@
-I'll update the code by removing the old channel reference and keeping only the new one. Here's the corrected version:
-
-```js
 const config = require('../config')
 const { cmd, commands } = require('../command');
 const path = require('path');
@@ -10,8 +7,8 @@ const axios = require('axios')
 const converter = require('../lib/converter');
 const { sendButtons } = require('gifted-btns');
 
-const NEWSLETTER_JID = '120363431975418506@newsletter';
-const CHANNEL_LINK = 'https://whatsapp.com/channel/120363431975418506';
+const NEWSLETTER_JID = '120363429017707564@newsletter';
+const CHANNEL_LINK = 'https://whatsapp.com/channel/120363429017707564';
 const audioDir = path.join(__dirname, '../data/menu-voice');
 let lastAudio = null;
 
@@ -204,5 +201,3 @@ ${CHANNEL_LINK}
         reply(`Error: ${e}`);
     }
 });
-```
-
