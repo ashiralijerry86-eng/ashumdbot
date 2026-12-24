@@ -1,28 +1,7 @@
 const { cmd } = require('../command');
-const axios = require('axios');
+const fs = require('fs');
+const { downloadVideoFile } = require('../lib/yt-dlp');
 const yts = require('yt-search');
-
-const AXIOS_DEFAULTS = {
-    timeout: 60000,
-    headers: { 'User-Agent': 'Mozilla/5.0' }
-};
-
-async function getDownloadLink(url) {
-    try {
-        const res = await axios.get(
-            `https://adeel-xtech-api.vercel.app/api/ytmp4?url=${encodeURIComponent(url)}`,
-            AXIOS_DEFAULTS
-        );
-        if (res.data?.status === true && res.data?.result?.video_download) {
-            return res.data.result.video_download;
-        }
-        console.log("Queen-Xtech API returned unexpected shape:", JSON.stringify(res.data));
-    } catch (e) {
-        console.log("Queen-Xtech API Error:", e.message);
-    }
-
-    return null;
-}
 
 cmd({
     pattern: "drama",
@@ -82,7 +61,7 @@ ${customName}`;
                     react: { text: "⏳", key: msg.key }
                 });
 
-                const dlUrl = await getDownloadLink(video.url);
+                let dl = null; try { dl = await downloadVideoFile(video.url); } catch (e) { console.log("yt-dlp error:", e.message); } const dlUrl = dl;
                 if (!dlUrl) {
                     await sock.sendMessage(message.chat, {
                         react: { text: "❌", key: msg.key }
@@ -94,19 +73,20 @@ ${customName}`;
 
                 if (selectedText === "1") {
                     await sock.sendMessage(message.chat, {
-                        document: { url: dlUrl },
+                        document: fs.readFileSync(dl.file),
                         mimetype: "video/mp4",
                         fileName: `${videoTitle}.mp4`,
                         caption: `*${videoTitle}*`
                     }, { quoted: msg });
                 } else if (selectedText === "2") {
                     await sock.sendMessage(message.chat, {
-                        video: { url: dlUrl },
+                        video: fs.readFileSync(dl.file),
                         mimetype: "video/mp4",
                         caption: `*${videoTitle}*\n\n${customName}`
                     }, { quoted: msg });
                 }
 
+                dl.cleanup();
                 await sock.sendMessage(message.chat, {
                     react: { text: "✅", key: msg.key }
                 });

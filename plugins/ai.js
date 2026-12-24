@@ -4,7 +4,7 @@ import { cmd } from '../command.js';
 import axios from 'axios';
 
 const __filename = fileURLToPath(import.meta.url);
-const API_URL = 'https://adeel-xtech-api.vercel.app/api/gptv2';
+const API_URL = 'https://adeel-xtech-api.vercel.app/api/gpt';
 const TIMEOUT = 15000;
 
 async function askAI(q, reply, usage) {

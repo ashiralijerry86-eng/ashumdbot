@@ -1,20 +1,7 @@
 const { cmd } = require('../command');
-const axios = require('axios');
+const fs = require('fs');
+const { downloadVideoFile } = require('../lib/yt-dlp');
 const yts = require('yt-search');
-
-const downloadVideo = async (videoUrl) => {
-    try {
-        const res = await axios.get(
-            `https://adeel-xtech-api.vercel.app/api/ytmp4?url=${encodeURIComponent(videoUrl)}`,
-            { timeout: 60000 }
-        );
-        const url = res.data?.result?.video_download;
-        if (!res.data?.status || !url) throw new Error("No URL");
-        return url;
-    } catch (e) {
-        return null;
-    }
-};
 
 cmd({
     pattern: "video",
@@ -109,9 +96,10 @@ cmd({
             react: { text: "⏳", key: message.key }
         });
 
-        const downUrl = await downloadVideo(video.url);
+        let dl = null;
+        try { dl = await downloadVideoFile(video.url); } catch (e) { console.log("yt-dlp error:", e.message); }
 
-        if (!downUrl) {
+        if (!dl) {
             await sock.sendMessage(message.chat, {
                 react: { text: "❌", key: message.key }
             });
@@ -121,11 +109,12 @@ cmd({
         }
 
         await sock.sendMessage(message.chat, {
-            video: { url: downUrl },
+            video: fs.readFileSync(dl.file),
             mimetype: "video/mp4",
             caption: `*${video.title}*\n\n> *ᴘᴏᴡᴇʀᴇᴅ ʙʏ ϙᴜᴇᴇɴ-ᴍᴅ ⚡*`
         }, { quoted: message });
 
+        dl.cleanup();
         await sock.sendMessage(message.chat, {
             react: { text: "✅", key: message.key }
         });
