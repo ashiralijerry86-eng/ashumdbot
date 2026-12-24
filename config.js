@@ -70,8 +70,8 @@ const config = {
 
     BOT_NAME: '𝙌𝙐𝙀𝙀𝙉-𝗠𝗗',
     OWNER_NAME: '𝙌𝙐𝙀𝙀𝙉🦋',
-    OWNER_NUMBER: '923199047305',
-    DEV: '923199047305',
+    OWNER_NUMBER: '923227994816',
+    DEV: '923227994816',
     BOT_IMAGE: 'https://files.catbox.moe/33a8lk.jpg',
     CONNECT_MSG_IMAGE: 'https://files.catbox.moe/33a8lk.jpg',
     NEWSLETTER_JID: '120363429017707564@newsletter',
@@ -81,7 +81,7 @@ const config = {
     OTP_EXPIRY: 300000,
     BANNED: [],
     SUDO: [
-        "923199047305@s.whatsapp.net"
+        "923227994816@s.whatsapp.net"
     ],
 
     DEFAULT_SETTINGS: {
@@ -120,8 +120,8 @@ const config = {
 
         VERSION: '10.1.0 Bᴇᴛᴀ',
         OWNER_NAME: '𝙌𝙐𝙀𝙀𝙉🦋',
-        OWNER_NUMBER: '923199047305',
-        DEV: '923199047305',
+        OWNER_NUMBER: '923227994816',
+        DEV: '923227994816',
         DESCRIPTION: '> *ᴘᴏᴡᴇʀᴇᴅ ʙʏ 𝙌𝙐𝙀𝙀𝙉🦋 🍷*',
         STICKER_NAME: '.  ̶͟ ̶̽ ̶͟ ̶͟ ͟𝐐𝐔𝐄𝐄𝐍🦋⸼˺┇🌸• ⑅⃝⃕͜➳ᷝ͢•ⷨ',
         MODE: 'public',
@@ -137,7 +137,7 @@ const config = {
 
         BANNED: [],
         SUDO: [
-            "923199047305@s.whatsapp.net"
+            "923227994816@s.whatsapp.net"
         ]
     }
 };
