@@ -30,7 +30,7 @@ cmd({
         await conn.sendMessage(from, { audio: fs.readFileSync(dl.file), mimetype: 'audio/mpeg', fileName: 'song.mp3', ptt: false }, { quoted: mek });
     } catch (err) {
         console.error("PLAY ERROR:", err.message);
-        return reply("⚠️ Song download nahi ho saka. Dobara try karo.");
+        return reply("⚠️ Song download nahi ho saka: " + String(err.message).slice(0,200)");
     } finally {
         if (dl) dl.cleanup();
     }
