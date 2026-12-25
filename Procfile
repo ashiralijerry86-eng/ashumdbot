@@ -1,1 +1,1 @@
-web: node --expose-gc index.js
+web: node panel.js
