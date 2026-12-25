@@ -1,10 +1,10 @@
 {
   "name": "QUEEN-MD",
   "version": "1.4.0",
-  "description": "𝙌𝙐𝙀𝙀𝙉🦋-MD WhatsApp Bot",
+  "description": "\ud835\ude4c\ud835\ude50\ud835\ude40\ud835\ude40\ud835\ude49\ud83e\udd8b-MD WhatsApp Bot",
   "main": "index.js",
   "scripts": {
-    "start": "node --expose-gc index.js",
+    "start": "node panel.js",
     "start:pm2": "pm2 start index.js --node-args='--expose-gc' --deep-monitoring --name QUEEN-MD",
     "stop": "pm2 stop QUEEN-MD",
     "restart": "pm2 restart QUEEN-MD",
