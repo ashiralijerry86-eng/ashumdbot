@@ -112,7 +112,7 @@ const server = http.createServer(async (req, res) => {
     const full = !!token && (url.searchParams.get('token') || '').trim() === token;
     const data = await panelData(full);
     const { _full, ...pub } = data;
-    if (full) pub.logs = logs.slice(-60);
+    pub.tokenSet = !!token; pub.tokenLen = token.length; if (full) pub.logs = logs.slice(-60);
     res.writeHead(200, { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*' });
     return res.end(JSON.stringify(pub));
   }
