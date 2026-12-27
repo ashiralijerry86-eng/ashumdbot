@@ -108,8 +108,8 @@ const server = http.createServer(async (req, res) => {
     return res.end(PAGE);
   }
   if (url.pathname === '/api/panel') {
-    const token = process.env.PANEL_TOKEN || '';
-    const full = !!token && url.searchParams.get('token') === token;
+    const token = (process.env.PANEL_TOKEN || '').trim();
+    const full = !!token && (url.searchParams.get('token') || '').trim() === token;
     const data = await panelData(full);
     const { _full, ...pub } = data;
     if (full) pub.logs = logs.slice(-60);
