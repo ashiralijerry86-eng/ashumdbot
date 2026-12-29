@@ -51,7 +51,7 @@ cmd({
     const val = String((args && args[0]) || (m.body || "").split(/\s+/)[1] || "").toLowerCase();
     if (val === "on" || val === "enable") {
       vv.antivvSet(num, true);
-      return reply("👁️ *ANTI VIEW-ONCE ON*\nAb har view-once aate hi aapke inbox mein save ho jayegi.\nBand: `.antivv off`\n[" + vv.diagStr() + "]");
+      return reply("👁️ *ANTI VIEW-ONCE ON*\nHar view-once khud aapke inbox mein save hogi.\nBand: `.antivv off`");
     }
     if (val === "off" || val === "disable") {
       vv.antivvSet(num, false);
