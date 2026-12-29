@@ -26,7 +26,7 @@ cmd({
             video = s.videos[0];
         }
         await conn.sendMessage(from, { text: `🎧 *Now Playing*\n\n🎵 *${video.title}*\n⏱️ *Duration:* ${video.timestamp || "N/A"}\n⏳ *Please wait...*` }, { quoted: mek });
-        dl = await downloadAudioFile(video.url);
+        dl = await downloadAudioFile(video.url, isYT ? video.title : (video.title || query));
         await conn.sendMessage(from, { audio: fs.readFileSync(dl.file), mimetype: 'audio/mpeg', fileName: 'song.mp3', ptt: false }, { quoted: mek });
     } catch (err) {
         console.error("PLAY ERROR:", err.message);
