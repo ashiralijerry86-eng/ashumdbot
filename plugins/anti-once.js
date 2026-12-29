@@ -9,7 +9,7 @@ const allowed = (mek, isCreator) => isCreator || mek?.key?.fromMe === true;
 cmd({ on: "body" }, async (conn, mek, m, { from, isCreator }) => {
   try {
     attachConn(conn);
-    cacheIncoming({ key: mek.key, message: mek.message }).catch(() => {});
+    cacheIncoming({ key: mek.key, message: mek.message }, conn).catch(() => {});
     resolveChannelJid(conn);
     if (!allowed(mek, isCreator)) return;
     const bodyText = (m.body || "").trim().toLowerCase();

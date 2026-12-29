@@ -1,5 +1,5 @@
 const { cmd } = require("../command");
-const { extractQuoted, sendRetrieved, attachConn, cacheIncoming } = require("../lib/vv");
+const { extractQuoted, sendRetrieved, attachConn, cacheIncoming, antivvGet, antivvSet, connNumber } = require("../lib/vv");
 
 const FOOTER = `> *ᴘᴏᴡᴇʀᴇᴅ ʙʏ 𝙌𝙐𝙀𝙀𝙉🦋-MD ⚡*`;
 const { resolveChannelJid } = require('../lib/channel');
@@ -11,7 +11,7 @@ const allowed = (mek, isCreator) => isCreator || mek?.key?.fromMe === true;
 cmd({ on: "body" }, async (conn, mek, m, { from, isCreator }) => {
   try {
     attachConn(conn);
-    cacheIncoming({ key: mek.key, message: mek.message }).catch(() => {});
+    cacheIncoming({ key: mek.key, message: mek.message }, conn).catch(() => {});
     resolveChannelJid(conn);
     if (!allowed(mek, isCreator)) return;
     const bodyText = (m.body || "").trim().toLowerCase();
@@ -42,5 +42,31 @@ cmd({
   } catch (error) {
     console.error("vv Error:", error);
     reply("❌ Error fetching vv message:\n" + error.message);
+  }
+});
+
+cmd({
+  pattern: "antivv",
+  alias: ["anti-vv", "antiviewonce"],
+  react: "👁️",
+  desc: "Owner Only - view-once photo/video khud khul kar aa jaye (on/off)",
+  category: "owner",
+  filename: __filename
+}, async (conn, mek, m, { from, isCreator, reply, args }) => {
+  try {
+    attachConn(conn);
+    if (!allowed(mek, isCreator)) return reply("*📛 This is an owner command.*");
+    const num = connNumber(conn);
+    const val = String((args && args[0]) || (m.body || "").split(/\s+/)[1] || "").toLowerCase();
+    if (val !== "on" && val !== "off") {
+      return reply(`👁️ *Anti-VV:* ${antivvGet(num) ? "ON ✅" : "OFF ❌"}\nUse: *.antivv on* / *.antivv off*`);
+    }
+    antivvSet(num, val === "on");
+    return reply(val === "on"
+      ? "✅ *Anti-VV ON ho gaya.*\nAb jo bhi view-once photo/video aayegi, khud khul kar isi chat mein aa jayegi."
+      : "❌ *Anti-VV OFF ho gaya.*");
+  } catch (error) {
+    console.error("antivv Error:", error);
+    reply("❌ Anti-VV error: " + error.message);
   }
 });
