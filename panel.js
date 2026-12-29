@@ -14,7 +14,9 @@ function maskDigits(s) {
   return String(s).replace(/\d{7,}/g, (m) => m.slice(0, 4) + '***' + m.slice(-2));
 }
 function startBot() {
-  child = spawn(process.execPath, ['--expose-gc', 'index.js'], {
+  // vv-preload: Ashu-MD main.js ki tarah view-once cache listener socket
+  // bante hi (index ke handler se pehle) lag jata hai — .vv/.vv2/.antivv.
+  child = spawn(process.execPath, ['--expose-gc', '--require', './lib/vv-preload.js', 'index.js'], {
     env: { ...process.env, PORT: String(BOT_PORT) },
     stdio: ['ignore', 'pipe', 'pipe'],
   });
