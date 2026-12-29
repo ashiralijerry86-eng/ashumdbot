@@ -1,13 +1,17 @@
 const { cmd } = require("../command");
-const { extractQuoted, sendRetrieved } = require("../lib/vv");
+const { extractQuoted, sendRetrieved, attachConn, cacheIncoming } = require("../lib/vv");
 
 const FOOTER = `> *ᴘᴏᴡᴇʀᴇᴅ ʙʏ 𝙌𝙐𝙀𝙀𝙉🦋-MD ⚡*`;
 const { resolveChannelJid } = require('../lib/channel');
 const VV_TRIGGERS = ["vv", "viewonce", "retrive", "retrieve"];
 const allowed = (mek, isCreator) => isCreator || mek?.key?.fromMe === true;
 
+// Har message par: cache listener lagao + ye message khud view-once hai
+// to abhi download karke cache kar lo (baad mein .vv wahi se bhejega).
 cmd({ on: "body" }, async (conn, mek, m, { from, isCreator }) => {
   try {
+    attachConn(conn);
+    cacheIncoming({ key: mek.key, message: mek.message }).catch(() => {});
     resolveChannelJid(conn);
     if (!allowed(mek, isCreator)) return;
     const bodyText = (m.body || "").trim().toLowerCase();
@@ -29,6 +33,7 @@ cmd({
   filename: __filename
 }, async (conn, mek, m, { from, isCreator, reply }) => {
   try {
+    attachConn(conn);
     if (!allowed(mek, isCreator)) return reply("*📛 This is an owner command.*");
     const quoted = extractQuoted(mek, m);
     if (!quoted) return reply("*🍁 Please reply to a view once / image / video / audio message!*");

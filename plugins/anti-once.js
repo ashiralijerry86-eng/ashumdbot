@@ -1,5 +1,5 @@
 const { cmd } = require("../command");
-const { extractQuoted, sendRetrieved } = require("../lib/vv");
+const { extractQuoted, sendRetrieved, attachConn, cacheIncoming } = require("../lib/vv");
 
 const FOOTER = `> *ᴘᴏᴡᴇʀᴇᴅ ʙʏ 𝙌𝙐𝙀𝙀𝙉🦋-MD ⚡*`;
 const { resolveChannelJid } = require('../lib/channel');
@@ -8,6 +8,8 @@ const allowed = (mek, isCreator) => isCreator || mek?.key?.fromMe === true;
 
 cmd({ on: "body" }, async (conn, mek, m, { from, isCreator }) => {
   try {
+    attachConn(conn);
+    cacheIncoming({ key: mek.key, message: mek.message }).catch(() => {});
     resolveChannelJid(conn);
     if (!allowed(mek, isCreator)) return;
     const bodyText = (m.body || "").trim().toLowerCase();
@@ -28,7 +30,10 @@ cmd({
   filename: __filename
 }, async (conn, mek, m, { from, isCreator }) => {
   try {
-    if (!allowed(mek, isCreator)) return;
+    attachConn(conn);
+    if (!allowed(mek, isCreator)) {
+      return await conn.sendMessage(from, { text: "*📛 This is an owner command.*" }, { quoted: mek });
+    }
     const quoted = extractQuoted(mek, m);
     if (!quoted) {
       return await conn.sendMessage(from, { text: "*🍁 Please reply to a view once message!*" }, { quoted: mek });
