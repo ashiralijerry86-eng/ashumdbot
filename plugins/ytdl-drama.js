@@ -61,7 +61,7 @@ ${customName}`;
                     react: { text: "⏳", key: msg.key }
                 });
 
-                let dl = null; try { dl = await downloadVideoFile(video.url); } catch (e) { console.log("yt-dlp error:", e.message); } const dlUrl = dl;
+                let dl = null; try { dl = await downloadVideoFile(video.url, 480, video.title, video.seconds); } catch (e) { console.log("yt-dlp error:", e.message); } const dlUrl = dl;
                 if (!dlUrl) {
                     await sock.sendMessage(message.chat, {
                         react: { text: "❌", key: msg.key }

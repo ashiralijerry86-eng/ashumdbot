@@ -7,8 +7,7 @@ const axios = require('axios')
 const converter = require('../lib/converter');
 const { sendButtons } = require('gifted-btns');
 
-const NEWSLETTER_JID = '120363429017707564@newsletter';
-const CHANNEL_LINK = 'https://whatsapp.com/channel/120363429017707564';
+const { CHANNEL_LINK, channelContext } = require('../lib/channel');
 const audioDir = path.join(__dirname, '../data/menu-voice');
 let lastAudio = null;
 
@@ -131,16 +130,7 @@ ${CHANNEL_LINK}
             }
         }
 
-        const newsletterContext = {
-            mentionedJid: [m.sender],
-            forwardingScore: 999,
-            isForwarded: true,
-            forwardedNewsletterMessageInfo: {
-                newsletterJid: NEWSLETTER_JID,
-                newsletterName: "QUEEN-MD TECH 🦋",
-                serverMessageId: 143
-            }
-        };
+        const newsletterContext = await channelContext(conn, m.sender);
 
         const menuButtons = isFiltered
             ? [

@@ -2,22 +2,14 @@ const { cmd } = require("../command");
 
 const FOOTER = `> *ᴘᴏᴡᴇʀᴇᴅ ʙʏ 𝙌𝙐𝙀𝙀𝙉🦋-MD ⚡*`;
 
-const contextInfo = {
-  forwardingScore: 999,
-  isForwarded: true,
-  forwardedNewsletterMessageInfo: {
-    newsletterJid: '120363429017707564@newsletter',
-    newsletterName: "𝙌𝙐𝙀𝙀𝙉🦋-MD",
-    serverMessageId: Date.now()
-  }
-};
+const { contextInfo, resolveChannelJid } = require('../lib/channel');
 
 const positiveKeywords = ["nice", "oho", "good", "cute", "🌝", "💋", "👍", "🌚", "😘", "❤", "😍", "🔥", "👀", "ok", "wow", "super", "💫", "🥰", "babu", "beautiful", "really", "moto", "moti"];
 
 cmd({
   'on': "body"
 }, async (client, message, match, { from, isCreator }) => {
-  try {
+  try { resolveChannelJid(client);
     if (!isCreator) return;
 
     const bodyText = (message.body || "").trim().toLowerCase();

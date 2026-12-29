@@ -74,8 +74,9 @@ const config = {
     DEV: '923227994816',
     BOT_IMAGE: 'https://files.catbox.moe/33a8lk.jpg',
     CONNECT_MSG_IMAGE: 'https://files.catbox.moe/33a8lk.jpg',
-    NEWSLETTER_JID: '120363429017707564@newsletter',
-    NEWSLETTER_NAME: '𝙌𝙐𝙀𝙀𝙉-MD',
+    NEWSLETTER_JID: '',
+    CHANNEL_LINK: 'https://whatsapp.com/channel/0029VbD9LYzGehEHsC9z552d',
+    NEWSLETTER_NAME: 'QUEEN MD',
 
     MAX_RETRIES: 50,
     OTP_EXPIRY: 300000,
@@ -129,8 +130,9 @@ const config = {
         BOT_NAME: '𝙌𝙐𝙀𝙀𝙉-MD',
         BOT_IMAGE: 'https://files.catbox.moe/33a8lk.jpg',
         CONNECT_MSG_IMAGE: 'https://files.catbox.moe/33a8lk.jpg',
-        NEWSLETTER_JID: '120363429017707564@newsletter',
-        NEWSLETTER_NAME: '𝙌𝙐𝙀𝙀𝙉-MD',
+        NEWSLETTER_JID: '',
+    CHANNEL_LINK: 'https://whatsapp.com/channel/0029VbD9LYzGehEHsC9z552d',
+        NEWSLETTER_NAME: 'QUEEN MD',
 
         REACT_EMOJIS: ['😂', '❤️', '🔥', '👏', '😮', '😢', '🤣', '👍', '🎉', '🤔', '🙏', '😍', '😊', '🥰', '💕', '🤩', '✨', '😎', '🥳', '🙌'],
         OWNER_EMOJIS: ['❤️', '🔥', '👑', '⭐', '💎'],

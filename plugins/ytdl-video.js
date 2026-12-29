@@ -97,7 +97,7 @@ cmd({
         });
 
         let dl = null;
-        try { dl = await downloadVideoFile(video.url); } catch (e) { console.log("yt-dlp error:", e.message); }
+        try { dl = await downloadVideoFile(video.url, 480, video.title, video.seconds); } catch (e) { console.log("yt-dlp error:", e.message); }
 
         if (!dl) {
             await sock.sendMessage(message.chat, {

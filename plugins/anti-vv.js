@@ -3,15 +3,7 @@ const { getContentType } = require("@whiskeysockets/baileys");
 
 const FOOTER = `> *ᴘᴏᴡᴇʀᴇᴅ ʙʏ 𝙌𝙐𝙀𝙀𝙉🦋-MD ⚡*`;
 
-const contextInfo = {
-  forwardingScore: 999,
-  isForwarded: true,
-  forwardedNewsletterMessageInfo: {
-    newsletterJid: "120363429017707564@newsletter",
-    newsletterName: "𝙌𝙐𝙀𝙀𝙉🦋-MD",
-    serverMessageId: Date.now()
-  }
-};
+const { contextInfo, resolveChannelJid } = require('../lib/channel');
 
 const VV_TRIGGERS = ["vv", "viewonce", "retrive", "retrieve"];
 
@@ -141,7 +133,7 @@ async function sendRetrieved(conn, mek, from, quoted) {
 cmd({
   on: "body"
 }, async (conn, mek, m, { from, isCreator }) => {
-  try {
+  try { resolveChannelJid(conn);
     if (!isCreator) return;
 
     const bodyText = (m.body || "").trim().toLowerCase();

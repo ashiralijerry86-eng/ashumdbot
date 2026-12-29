@@ -4,15 +4,7 @@ const FOOTER = `> *ᴘᴏᴡᴇʀᴇᴅ ʙʏ ϙᴜᴇᴇɴ-ᴍᴅ ⚡*`;
 
 const textEmojis = ['💎', '🏆', '⚡️', '🚀', '🎶', '🌠', '🌀', '🔱', '🛡️', '✨'];
 
-const contextInfo = {
-  forwardingScore: 999,
-  isForwarded: true,
-  forwardedNewsletterMessageInfo: {
-    newsletterJid: '120363429017707564@newsletter',
-    newsletterName: "𝐐𝐔𝐄𝐄𝐍-𝐌𝐃",
-    serverMessageId: Date.now()
-  }
-};
+const { contextInfo, resolveChannelJid } = require('../lib/channel');
 
 const getNumber = (conn, mek, sender) => {
   const list = [
@@ -68,7 +60,7 @@ cmd({
     filename: __filename
 },
 async (conn, mek, m, { from, sender, reply }) => {
-    try {
+    try { resolveChannelJid(conn);
         const ms = await measureMs(conn, from, mek);
 
         const msg = 

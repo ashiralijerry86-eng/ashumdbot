@@ -2,15 +2,7 @@ const { cmd } = require('../command');
 
 const FOOTER = `> *ᴘᴏᴡᴇʀᴇᴅ ʙʏ ϙᴜᴇᴇɴ-ᴍᴅ ⚡*`;
 
-const contextInfo = {
-  forwardingScore: 999,
-  isForwarded: true,
-  forwardedNewsletterMessageInfo: {
-    newsletterJid: '120363429017707564@newsletter',
-    newsletterName: "𝐐𝐔𝐄𝐄𝐍-𝐌𝐃",
-    serverMessageId: Date.now()
-  }
-};
+const { contextInfo, resolveChannelJid } = require('../lib/channel');
 
 const formatUptime = (seconds) => {
   const days = Math.floor(seconds / (3600 * 24));
@@ -36,7 +28,7 @@ cmd({
   filename: __filename
 },
 async (conn, mek, m, { from, reply }) => {
-  try {
+  try { resolveChannelJid(conn);
     await conn.sendMessage(from, { react: { text: '⏳', key: m.key } });
     await new Promise(resolve => setTimeout(resolve, 1000));
 
