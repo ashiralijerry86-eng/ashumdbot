@@ -96,15 +96,15 @@ cmd({
             react: { text: "⏳", key: message.key }
         });
 
-        let dl = null;
-        try { dl = await downloadVideoFile(video.url, 480, video.title, video.seconds); } catch (e) { console.log("yt-dlp error:", e.message); }
+        let dl = null, dlErr = '';
+        try { dl = await downloadVideoFile(video.url, 480, video.title, video.seconds); } catch (e) { dlErr = e.message; console.log("yt-dlp error:", e.message); }
 
         if (!dl) {
             await sock.sendMessage(message.chat, {
                 react: { text: "❌", key: message.key }
             });
             return sock.sendMessage(message.chat, {
-                text: "❌ All download servers are currently unavailable. Please try again later."
+                text: "❌ Video download nahi ho saki.\nWajah: " + String(dlErr).slice(0, 300)
             }, { quoted: message });
         }
 
