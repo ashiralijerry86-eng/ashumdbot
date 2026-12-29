@@ -112,10 +112,12 @@ cmd({
     const fileName = `file${extFromMime(mimeType)}`;
 
     const form = new FormData();
-    form.append('file', mediaBuffer, fileName);
+    form.append('files[]', mediaBuffer, fileName);
 
-    const apiResponse = await axios.post('https://adeel-xtech-api.vercel.app/api/imgtourl', form, {
+    const apiResponse = await axios.post('https://qu.ax/upload.php', form, {
       headers: {
+        Origin: 'https://qu.ax',
+        Referer: 'https://qu.ax/',
         ...form.getHeaders(),
         'User-Agent': 'Mozilla/5.0'
       },
@@ -124,11 +126,11 @@ cmd({
       maxContentLength: Infinity
     });
 
-    if (!apiResponse.data || apiResponse.data.status !== true || !apiResponse.data.result || !apiResponse.data.result.url) {
-      throw "Failed to upload to Queen-Xtech API";
+    if (!apiResponse.data || !apiResponse.data.files || !apiResponse.data.files[0] || !apiResponse.data.files[0].url) {
+      throw "Failed to upload";
     }
 
-    const mediaUrl = apiResponse.data.result.url.trim();
+    const mediaUrl = apiResponse.data.files[0].url.trim();
 
     const caption =
       `*${labelFromMime(mimeType)} Uploaded Successfully*\n\n` +

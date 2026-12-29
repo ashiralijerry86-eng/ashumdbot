@@ -2,7 +2,7 @@ FROM node:20
 
 # Install required packages
 RUN apt-get update && \
-    apt-get install -y ffmpeg imagemagick webp python3 python3-pip && pip3 install --break-system-packages yt-dlp && \
+    apt-get install -y ffmpeg imagemagick webp python3 python3-pip && pip3 install --break-system-packages -U 'yt-dlp[default]' && \
     rm -rf /var/lib/apt/lists/*
 
 # Set working directory (fix here 👇)

@@ -24,6 +24,18 @@ cmd({
 
         await conn.sendMessage(from, { react: { text: "⏳", key: mek.key } });
 
+        // Pehle CapCut page se seedha video nikalo (API band hai)
+        try {
+            const page = await axios.get(url, { timeout: 30000, headers: { "User-Agent": "Mozilla/5.0" } });
+            const html = String(page.data || "");
+            const og = html.match(/property="og:video(?::url)?"\s+content="([^"]+)"/i) || html.match(/"video_url"\s*:\s*"([^"]+)"/i) || html.match(/https:[^"'\\ ]+\.mp4[^"'\\ ]*/i);
+            if (og) {
+                const vUrl = (og[1] || og[0]).replace(/\\u002F/g, "/").replace(/&amp;/g, "&");
+                await conn.sendMessage(from, { video: { url: vUrl }, caption: "🎬 *CAPCUT VIDEO*\n\n> ᴘᴏᴡᴇʀᴇᴅ ʙʏ ϙᴜᴇᴇɴ-ᴍᴅ 👑" }, { quoted: mek });
+                await conn.sendMessage(from, { react: { text: "✅", key: mek.key } });
+                return;
+            }
+        } catch (e) { console.error("CapCut scrape:", e.message); }
         const api = `https://adeel-xtech-api.vercel.app/api/capcut?url=${encodeURIComponent(url)}`;
 
         const res = await axios.get(api, {

@@ -1,6 +1,8 @@
 const cheerio = require("cheerio");
 const axios = require("axios");
 const { cmd, commands } = require('../command');
+const fs = require("fs");
+const { downloadAnyVideo } = require("../lib/yt-dlp");
 
 cmd({
   pattern: "ig7",
@@ -19,15 +21,16 @@ cmd({
       react: { text: "⏳", key: m.key }
     });
 
-    const response = await axios.get(`https://insta-down.apis-bj-devs.workers.dev/?url=${q}`);
+    const response = await axios.get(`https://adeel-xtech-api.vercel.app/api/igdl?url=${encodeURIComponent(q)}`, { timeout: 30000 });
     const data = response.data;
+    const downloadUrl = data && data.result && data.result[0] && data.result[0].download_url;
 
-    if (!data || data.status !== 200 || !data.downloadUrl) {
+    if (!data || !data.status || !downloadUrl) {
       return reply("⚠️ Failed to fetch Instagram video. Please check the link and try again.");
     }
 
     await conn.sendMessage(from, {
-      video: { url: data.downloadUrl },
+      video: { url: downloadUrl },
       mimetype: "video/mp4",
       caption: "📥 *Instagram Video Downloaded Successfully!*"
     }, { quoted: m });
@@ -62,103 +65,20 @@ cmd({
       react: { text: '⏳', key: m.key }
     });
 
-    const response = await axios.get(`https://www.dark-yasiya-api.site/download/twitter?url=${q}`);
-    const data = response.data;
-
-    if (!data || !data.status || !data.result) {
-      return reply("⚠️ Failed to retrieve Twitter video. Please check the link and try again.");
-    }
-
-    const { desc, thumb, video_sd, video_hd } = data.result;
-
-    const caption = `╭━━━⪨ 🎀 𝐓𝐖𝐈𝐓𝐓𝐄𝐑 🎀 ⪩━━━╮
-  
-  📝 ‣ 𝐃𝐞𝐬𝐜 : ${desc || "No description"}
-
-╰━━━━━━━━━━━━━━━━━━━━━━╯
-
-╭━━━⪨ 💕 𝐎𝐏𝐓𝐈𝐎𝐍𝐒 💕 ⪩━━━╮
-
-  1️⃣ ‣ 𝐒𝐃 𝐐𝐮𝐚𝐥𝐢𝐭𝐲
-  2️⃣ ‣ 𝐇𝐃 𝐐𝐮𝐚𝐥𝐢𝐭𝐲
-  3️⃣ ‣ 𝐀𝐮𝐝𝐢𝐨
-  4️⃣ ‣ 𝐃𝐨𝐜𝐮𝐦𝐞𝐧𝐭
-  5️⃣ ‣ 𝐕𝐨𝐢𝐜𝐞
-
-╰━━━━━━━━━━━━━━━━━━━━━━╯
-
-📌 *Reply with the number to download your choice.*
-
-> 🎀 *ᴘᴏᴡᴇʀᴇᴅ ʙʏ ϙᴜᴇᴇɴ-ᴍᴅ* 👑`;
-
-    const sentMsg = await conn.sendMessage(from, {
-      image: { url: thumb },
-      caption: caption
-    }, { quoted: m });
-
-    const messageID = sentMsg.key.id;
-
-    conn.ev.on("messages.upsert", async (msgData) => {
-      const receivedMsg = msgData.messages[0];
-      if (!receivedMsg.message) return;
-
-      const receivedText = receivedMsg.message.conversation || receivedMsg.message.extendedTextMessage?.text;
-      const senderID = receivedMsg.key.remoteJid;
-      const isReplyToBot = receivedMsg.message.extendedTextMessage?.contextInfo?.stanzaId === messageID;
-
-      if (isReplyToBot) {
-        await conn.sendMessage(senderID, {
-          react: { text: '⬇️', key: receivedMsg.key }
-        });
-
-        switch (receivedText) {
-          case "1":
-            await conn.sendMessage(senderID, {
-              video: { url: video_sd },
-              caption: "📥 *Downloaded in SD Quality*"
-            }, { quoted: receivedMsg });
-            break;
-
-          case "2":
-            await conn.sendMessage(senderID, {
-              video: { url: video_hd },
-              caption: "📥 *Downloaded in HD Quality*"
-            }, { quoted: receivedMsg });
-            break;
-
-          case "3":
-            await conn.sendMessage(senderID, {
-              audio: { url: video_sd },
-              mimetype: "audio/mpeg"
-            }, { quoted: receivedMsg });
-            break;
-
-          case "4":
-            await conn.sendMessage(senderID, {
-              document: { url: video_sd },
-              mimetype: "audio/mpeg",
-              fileName: "Twitter_Audio.mp3",
-              caption: "📥 *Audio Downloaded as Document*"
-            }, { quoted: receivedMsg });
-            break;
-
-          case "5":
-            await conn.sendMessage(senderID, {
-              audio: { url: video_sd },
-              mimetype: "audio/mp4",
-              ptt: true
-            }, { quoted: receivedMsg });
-            break;
-
-          default:
-            reply("❌ Invalid option! Please reply with 1, 2, 3, 4, or 5.");
-        }
-      }
-    });
+    let dl = null;
+    try {
+      dl = await downloadAnyVideo(q.trim());
+      await conn.sendMessage(from, {
+        video: fs.readFileSync(dl.file),
+        mimetype: "video/mp4",
+        caption: "📥 *Twitter Video Downloaded!*\n\n> 🎀 *ᴘᴏᴡᴇʀᴇᴅ ʙʏ ϙᴜᴇᴇɴ-ᴍᴅ* 👑"
+      }, { quoted: m });
+      await conn.sendMessage(from, { react: { text: '✅', key: m.key } });
+    } finally { if (dl) dl.cleanup(); }
 
   } catch (error) {
-    console.error("Error:", error);
-    reply("❌ An error occurred while processing your request. Please try again.");
+    console.error("Twitter Error:", error.message);
+    reply("❌ Twitter video download nahi ho saka: " + String(error.message).slice(0,200));
   }
 });
 
@@ -265,7 +185,7 @@ cmd({
 
     await conn.sendMessage(from, { react: { text: "⏳", key: m.key } });
 
-    const apiUrl = `http://ws75.aptoide.com/api/7/apps/search/query=${q}/limit=1`;
+    const apiUrl = `https://ws75.aptoide.com/api/7/apps/search/query=${q}/limit=1`;
     const response = await axios.get(apiUrl);
     const data = response.data;
 
@@ -320,14 +240,10 @@ cmd({
 
         await conn.sendMessage(from, { react: { text: "⬇️", key: m.key } });
 
-        const apiUrl = `https://api.princetechn.com/api/download/gdrivedl?apikey=prince&url=${encodeURIComponent(q)}`;
-        const response = await axios.get(apiUrl, { timeout: 30000 });
-
-        const result = response.data?.result;
-        if (!result || !result.download_url) return reply("⚠️ No download URL found.");
-
-        const fileName = result.name || "file";
-        const downloadUrl = result.download_url;
+        const idMatch = q.match(/\/file\/d\/([\w-]+)/) || q.match(/[?&]id=([\w-]+)/);
+        if (!idMatch) return reply("⚠️ Drive file link theek nahi. File share link bhejein.");
+        const fileName = "drive-file";
+        const downloadUrl = `https://drive.google.com/uc?export=download&id=${idMatch[1]}&confirm=t`;
 
         await conn.sendMessage(from, {
             document: { url: downloadUrl },
