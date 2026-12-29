@@ -85,7 +85,7 @@ cmd({
             `🎥 *Channel:* ${video.author.name}\n` +
             `👁️ *Views:* ${(video.views || 0).toLocaleString()}\n` +
             `⏳ *Duration:* ${video.timestamp}\n\n` +
-            `> *ᴘᴏᴡᴇʀᴇᴅ ʙʏ ϙᴜᴇᴇɴ-ᴍᴅ ⚡*`;
+            `> *ᴘᴏᴡᴇʀᴇᴅ ʙʏ ASHU ⚡*`;
 
         await sock.sendMessage(message.chat, {
             image: { url: video.thumbnail },
@@ -111,7 +111,7 @@ cmd({
         await sock.sendMessage(message.chat, {
             video: fs.readFileSync(dl.file),
             mimetype: "video/mp4",
-            caption: `*${video.title}*\n\n> *ᴘᴏᴡᴇʀᴇᴅ ʙʏ ϙᴜᴇᴇɴ-ᴍᴅ ⚡*`
+            caption: `*${video.title}*\n\n> *ᴘᴏᴡᴇʀᴇᴅ ʙʏ ASHU ⚡*`
         }, { quoted: message });
 
         dl.cleanup();

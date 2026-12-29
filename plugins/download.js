@@ -71,7 +71,7 @@ cmd({
       await conn.sendMessage(from, {
         video: fs.readFileSync(dl.file),
         mimetype: "video/mp4",
-        caption: "📥 *Twitter Video Downloaded!*\n\n> 🎀 *ᴘᴏᴡᴇʀᴇᴅ ʙʏ ϙᴜᴇᴇɴ-ᴍᴅ* 👑"
+        caption: "📥 *Twitter Video Downloaded!*\n\n> 🎀 *ᴘᴏᴡᴇʀᴇᴅ ʙʏ ASHU* 👑"
       }, { quoted: m });
       await conn.sendMessage(from, { react: { text: '✅', key: m.key } });
     } finally { if (dl) dl.cleanup(); }
@@ -143,7 +143,7 @@ cmd({
 
 ╰━━━━━━━━━━━━━━━━━━━━━━╯
 
-> 🎀 *ᴘᴏᴡᴇʀᴇᴅ ʙʏ ϙᴜᴇᴇɴ-ᴍᴅ* 👑`;
+> 🎀 *ᴘᴏᴡᴇʀᴇᴅ ʙʏ ASHU* 👑`;
 
     await conn.sendMessage(from, {
       document: { url: dl_link },
@@ -207,7 +207,7 @@ cmd({
 
 ╰━━━━━━━━━━━━━━━━━━━━━━╯
 
-> 🎀 *ᴘᴏᴡᴇʀᴇᴅ ʙʏ ϙᴜᴇᴇɴ-ᴍᴅ* 👑`;
+> 🎀 *ᴘᴏᴡᴇʀᴇᴅ ʙʏ ASHU* 👑`;
 
     await conn.sendMessage(from, { react: { text: "⬆️", key: m.key } });
 
@@ -255,7 +255,7 @@ cmd({
 
 ╰━━━━━━━━━━━━━━━━━━━━━━╯
 
-> 🎀 *ᴘᴏᴡᴇʀᴇᴅ ʙʏ ϙᴜᴇᴇɴ-ᴍᴅ* 👑`
+> 🎀 *ᴘᴏᴡᴇʀᴇᴅ ʙʏ ASHU* 👑`
         }, { quoted: m });
 
         await conn.sendMessage(from, { react: { text: "✅", key: m.key } });

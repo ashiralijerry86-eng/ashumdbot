@@ -1,6 +1,6 @@
 const { cmd } = require('../command');
 
-const FOOTER = `> *ᴘᴏᴡᴇʀᴇᴅ ʙʏ ϙᴜᴇᴇɴ-ᴍᴅ ⚡*`;
+const FOOTER = `> *ᴘᴏᴡᴇʀᴇᴅ ʙʏ ASHU ⚡*`;
 
 const { contextInfo, resolveChannelJid } = require('../lib/channel');
 

@@ -116,7 +116,7 @@ ${menuSections}
 📢 *Join Our Channel:*
 ${CHANNEL_LINK}
 
-> 🎀 Powered By QUEEN🦋`;
+> 🎀 POWERED BY ASHU`;
 
         const defaultMenuImage = 'https://files.catbox.moe/15j4gb.jpg';
         let imageToUse = defaultMenuImage;

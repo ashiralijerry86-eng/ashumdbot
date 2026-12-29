@@ -27,7 +27,7 @@ cmd({
             return reply("❌ Could not get download link. Please try again.");
         }
 
-        const caption = `🎵 *TIKTOK VIDEO* 🎵\n\n📖 *TITLE:* ${data.result.title || "TikTok Video"}\n\n> *ᴘᴏᴡᴇʀᴇᴅ ʙʏ ϙᴜᴇᴇɴ-ᴍᴅ* 👑`;
+        const caption = `🎵 *TIKTOK VIDEO* 🎵\n\n📖 *TITLE:* ${data.result.title || "TikTok Video"}\n\n> *ᴘᴏᴡᴇʀᴇᴅ ʙʏ ASHU* 👑`;
 
         await conn.sendMessage(from, {
             video: { url: data.result.video },

@@ -32,7 +32,7 @@ cmd({
 │
 *╰─═━━━━━━━━━━━━━━━━━━━━═─╯*
 
-> *ᴘᴏᴡᴇʀᴇᴅ ʙʏ ϙᴜᴇᴇɴ-ᴍᴅ ⚡*`;
+> *ᴘᴏᴡᴇʀᴇᴅ ʙʏ ASHU ⚡*`;
 
       return await conn.sendMessage(from, { text: card, mentions: [metadata.owner].filter(Boolean) }, { quoted: mek });
     }
@@ -57,7 +57,7 @@ cmd({
 │
 *╰─═━━━━━━━━━━━━━━━━━━━━═─╯*
 
-> *ᴘᴏᴡᴇʀᴇᴅ ʙʏ ϙᴜᴇᴇɴ-ᴍᴅ ⚡*`;
+> *ᴘᴏᴡᴇʀᴇᴅ ʙʏ ASHU ⚡*`;
 
     await conn.sendMessage(jid, { text: inviteMsg, mentions: [m.sender] });
 

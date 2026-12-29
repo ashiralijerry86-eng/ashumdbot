@@ -39,7 +39,7 @@ async (conn, mek, m, { from, participants, reply, isGroup, senderNumber, groupAd
         }
 
         teks += `*╰─═━━━━━━━━━━━━━═─╯*\n\n` +
-                `> *ᴘᴏᴡᴇʀᴇᴅ ʙʏ ϙᴜᴇᴇɴ-ᴍᴅ ⚡*`;
+                `> *ᴘᴏᴡᴇʀᴇᴅ ʙʏ ASHU ⚡*`;
 
         await conn.sendMessage(from, { text: teks, mentions: admins }, { quoted: mek });
 

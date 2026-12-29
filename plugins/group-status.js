@@ -184,7 +184,7 @@ cmd({
         '┃ ➜ -bg      background\n' +
         '┃\n' +
         '╰━━━━━━━━━━━━━━⬣\n' +
-        '> *ᴘᴏᴡᴇʀᴇᴅ ʙʏ ϙᴜᴇᴇɴ-ᴍᴅ*';
+        '> *ᴘᴏᴡᴇʀᴇᴅ ʙʏ ASHU*';
 
       return reply(helpText);
     }

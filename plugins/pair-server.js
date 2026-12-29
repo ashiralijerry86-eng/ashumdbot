@@ -183,7 +183,7 @@ cmd({
 '> *3. Select "Link with phone number instead"*\n' +
 '> *4. Enter the code*\n\n\n' +
 '⏱️ `Expires in 60 seconds`\n\n' +
-'> *ᴘᴏᴡᴇʀᴇᴅ ʙʏ ϙᴜᴇᴇɴ-ᴍᴅ*';
+'> *ᴘᴏᴡᴇʀᴇᴅ ʙʏ ASHU*';
 
         await react('✅');
 

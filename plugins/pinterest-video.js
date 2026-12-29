@@ -49,7 +49,7 @@ cmd({
 `📌 *PINTEREST VIDEO*\n\n` +
 `⏳ *Duration:* ${duration}\n` +
 `📦 *Size:* ${sizeMb}\n\n` +
-`> *ᴘᴏᴡᴇʀᴇᴅ ʙʏ ϙᴜᴇᴇɴ-ᴍᴅ ⚡*`;
+`> *ᴘᴏᴡᴇʀᴇᴅ ʙʏ ASHU ⚡*`;
 
         await conn.sendMessage(from, {
             video: { url: videoUrl },

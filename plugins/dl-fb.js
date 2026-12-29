@@ -4,7 +4,7 @@ const { cmd } = require("../command");
 
 const fbCaption = `*📥 FB VIDEO DOWNLOADER*
 
-> *ᴘᴏᴡᴇʀᴇᴅ ʙʏ ϙᴜᴇᴇɴ-ᴍᴅ* 👑`;
+> *ᴘᴏᴡᴇʀᴇᴅ ʙʏ ASHU* 👑`;
 
 cmd({
   pattern: "fb",

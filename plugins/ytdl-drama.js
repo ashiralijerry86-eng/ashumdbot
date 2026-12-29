@@ -21,7 +21,7 @@ cmd({
         const video = search.videos.find(v => v.seconds >= 900);
         if (!video) return reply("❌ No suitable drama found (≥15 min)!");
 
-        const customName = "> *⚡ᴘᴏᴡᴇʀᴇᴅ ʙʏ ϙᴜᴇᴇɴ-ᴍᴅ⚡*";
+        const customName = "> *⚡ᴘᴏᴡᴇʀᴇᴅ ʙʏ ASHU⚡*";
         const videoTitle = video.title;
 
         const captionBox = `╭━〔 *YT DOWNLOADER* 〕━┈⊷

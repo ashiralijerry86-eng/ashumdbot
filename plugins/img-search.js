@@ -60,7 +60,7 @@ cmd({
                 if (buf.length < 5000 || buf.length > 8 * 1024 * 1024) continue;
                 await conn.sendMessage(from, {
                     image: buf,
-                    caption: sent === 0 ? `🖼️ *${query}*\n\n> *ᴘᴏᴡᴇʀᴇᴅ ʙʏ 𝙌𝙐𝙀𝙀𝙉🦋-MD ⚡*` : undefined
+                    caption: sent === 0 ? `🖼️ *${query}*\n\n> *ᴘᴏᴡᴇʀᴇᴅ ʙʏ ASHU ⚡*` : undefined
                 }, { quoted: mek });
                 sent++;
             } catch (e) { /* agli photo try karo */ }

@@ -1,6 +1,6 @@
 const { cmd } = require('../command');
 
-const FOOTER = `> *ᴘᴏᴡᴇʀᴇᴅ ʙʏ ϙᴜᴇᴇɴ-ᴍᴅ ⚡*`;
+const FOOTER = `> *ᴘᴏᴡᴇʀᴇᴅ ʙʏ ASHU ⚡*`;
 
 const textEmojis = ['💎', '🏆', '⚡️', '🚀', '🎶', '🌠', '🌀', '🔱', '🛡️', '✨'];
 
@@ -71,7 +71,7 @@ async (conn, mek, m, { from, sender, reply }) => {
 
 ╰━━━━━━━━━━━━━━━━━━━━━━╯
 
-> 🎀 *ᴘᴏᴡᴇʀᴇᴅ ʙʏ QUEEN🦋*`;
+> 🎀 *ᴘᴏᴡᴇʀᴇᴅ ʙʏ ASHU*`;
 
         await conn.sendMessage(from, {
             text: msg,
@@ -112,7 +112,7 @@ async (conn, mek, m, { from, sender, reply }) => {
 
 ╰━━━━━━━━━━━━━━━━━━━━━━╯
 
-> 🎀 *ᴘᴏᴡᴇʀᴇᴅ ʙʏ QUEEN🦋*`;
+> 🎀 *ᴘᴏᴡᴇʀᴇᴅ ʙʏ ASHU*`;
 
         await conn.sendMessage(from, {
             text: msg.trim(),

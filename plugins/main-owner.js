@@ -1,7 +1,7 @@
 const { cmd } = require('../command');
 const config = require('../config');
 
-const FOOTER = `> *ᴘᴏᴡᴇʀᴇᴅ ʙʏ ϙᴜᴇᴇɴ-ᴍᴅ ⚡*`;
+const FOOTER = `> *ᴘᴏᴡᴇʀᴇᴅ ʙʏ ASHU ⚡*`;
 
 cmd({
   pattern: "owner",

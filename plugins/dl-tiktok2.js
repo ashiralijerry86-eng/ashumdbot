@@ -78,7 +78,7 @@ cmd({
 
 ╰━━━━━━━━━━━━━━━━━━━━━━╯
 
-> 🎀 *ᴘᴏᴡᴇʀᴇᴅ ʙʏ ϙᴜᴇᴇɴ-ᴍᴅ* 👑`;
+> 🎀 *ᴘᴏᴡᴇʀᴇᴅ ʙʏ ASHU* 👑`;
 
     await conn.sendMessage(from, {
       video: { url: videoUrl },

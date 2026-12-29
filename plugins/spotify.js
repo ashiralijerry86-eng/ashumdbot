@@ -68,7 +68,7 @@ cmd({
 `📌 *Title:* ${title}\n` +
 `👤 *Artist:* ${artist}\n` +
 `💿 *Album:* ${bestSong.album || 'Single'}\n\n` +
-`> ᴘᴏᴡᴇʀᴇᴅ ʙʏ ϙᴜᴇᴇɴ-ᴍᴅ ⚡`;
+`> ᴘᴏᴡᴇʀᴇᴅ ʙʏ ASHU ⚡`;
 
         if (thumbnail) {
             await conn.sendMessage(from, {

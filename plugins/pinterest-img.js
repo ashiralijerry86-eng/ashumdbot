@@ -45,7 +45,7 @@ cmd({
 
         const captionText = 
 `📌 *PINTEREST IMAGE*\n\n` +
-`> *ᴘᴏᴡᴇʀᴇᴅ ʙʏ ϙᴜᴇᴇɴ-ᴍᴅ ⚡*`;
+`> *ᴘᴏᴡᴇʀᴇᴅ ʙʏ ASHU ⚡*`;
 
         await conn.sendMessage(from, {
             image: { url: imageUrl },

@@ -55,7 +55,7 @@ cmd({
 `┃ *✦ ɴᴇᴛᴡᴏʀᴋ* : ${record.network || "Not Found"}\n` +
 `┃ *✦ ʟᴏᴄᴀᴛɪᴏɴ* : ${record.address || "Not Found"}\n\n` +
 `╰━━━━━━━━━━━━⬣\n\n` +
-`> *ᴘᴏᴡᴇʀᴇᴅ ʙʏ ϙᴜᴇᴇɴ-ᴍᴅ ⚡*`;
+`> *ᴘᴏᴡᴇʀᴇᴅ ʙʏ ASHU ⚡*`;
 
         await conn.sendMessage(from, { text: responseText }, { quoted: mek });
         await conn.sendMessage(from, { react: { text: "✅", key: mek.key } });

@@ -36,7 +36,7 @@ cmd({
       const message = `*🎬 TITLE:* ${cleanTitle}\n` +
                       `👤 *AUTHOR:* ${video.author || 'Unknown'}\n` +
                       `📊 *STATS:* ${video.duration || "Unknown"}\n\n` +
-                      `> *ᴘᴏᴡᴇʀᴇᴅ ʙʏ ϙᴜᴇᴇɴ-ᴍᴅ ⚡*`;
+                      `> *ᴘᴏᴡᴇʀᴇᴅ ʙʏ ASHU ⚡*`;
 
       if (video.download_url) {
         await conn.sendMessage(from, {

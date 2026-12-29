@@ -54,7 +54,7 @@ cmd({
 
         const caption = `*INSTAGRAM REEL 🎬*
 
-> *ᴘᴏᴡᴇʀᴇᴅ ʙʏ ϙᴜᴇᴇɴ-ᴍᴅ ⚡*`;
+> *ᴘᴏᴡᴇʀᴇᴅ ʙʏ ASHU ⚡*`;
 
         for (const item of results) {
             if (!item.url) continue;

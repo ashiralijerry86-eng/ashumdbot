@@ -31,7 +31,7 @@ cmd({
             const og = html.match(/property="og:video(?::url)?"\s+content="([^"]+)"/i) || html.match(/"video_url"\s*:\s*"([^"]+)"/i) || html.match(/https:[^"'\\ ]+\.mp4[^"'\\ ]*/i);
             if (og) {
                 const vUrl = (og[1] || og[0]).replace(/\\u002F/g, "/").replace(/&amp;/g, "&");
-                await conn.sendMessage(from, { video: { url: vUrl }, caption: "🎬 *CAPCUT VIDEO*\n\n> ᴘᴏᴡᴇʀᴇᴅ ʙʏ ϙᴜᴇᴇɴ-ᴍᴅ 👑" }, { quoted: mek });
+                await conn.sendMessage(from, { video: { url: vUrl }, caption: "🎬 *CAPCUT VIDEO*\n\n> ᴘᴏᴡᴇʀᴇᴅ ʙʏ ASHU 👑" }, { quoted: mek });
                 await conn.sendMessage(from, { react: { text: "✅", key: mek.key } });
                 return;
             }
@@ -68,7 +68,7 @@ cmd({
 `⏳ *Duration:* ${duration}\n` +
 `👥 *Usage:* ${usage}\n` +
 `❤️ *Likes:* ${likes}\n\n` +
-`> ᴘᴏᴡᴇʀᴇᴅ ʙʏ ϙᴜᴇᴇɴ-ᴍᴅ 👑`;
+`> ᴘᴏᴡᴇʀᴇᴅ ʙʏ ASHU 👑`;
 
         await conn.sendMessage(from, {
             video: { url: videoUrl },
