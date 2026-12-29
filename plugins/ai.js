@@ -1,9 +1,6 @@
 
-import { fileURLToPath } from 'url';
-import { cmd } from '../command.js';
-import axios from 'axios';
-
-const __filename = fileURLToPath(import.meta.url);
+const { cmd } = require('../command');
+const axios = require('axios');
 const API_URL = 'https://adeel-xtech-api.vercel.app/api/gpt';
 const TIMEOUT = 15000;
 

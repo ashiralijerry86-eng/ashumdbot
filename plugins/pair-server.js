@@ -5,8 +5,7 @@ const { lidToPhone } = require('../lib/functions');
 
 // ✅ Nayi site pehle, purani fallback
 const BASE_URLS = [
-    "https://kweentech.vercel.app",
-    "https://queenxd.vercel.app"
+    "https://web-production-817a2943.up.railway.app"
 ];
 
 function getCountStatus(count) {
@@ -20,19 +19,7 @@ function getCountStatus(count) {
 
 // ✅ Fallback ke saath servers fetch
 async function getServers() {
-    for (const base of BASE_URLS) {
-        try {
-            const res = await axios.get(base + '/api/servers', { timeout: 10000 });
-            const list = res.data && res.data.servers ? res.data.servers : [];
-            if (list.length) {
-                console.log(`✅ Servers loaded from: ${base}`);
-                return list;
-            }
-        } catch (err) {
-            console.log(`⚠️ Failed to fetch from ${base}: ${err.message}`);
-        }
-    }
-    return [];
+    return [{ name: 'QUEEN-1', url: BASE_URLS[0] }];
 }
 
 cmd({
