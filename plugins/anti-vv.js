@@ -1,5 +1,5 @@
 const { cmd } = require("../command");
-const { extractQuoted, sendRetrieved, attachConn, cacheIncoming, antivvGet, antivvSet, connNumber } = require("../lib/vv");
+const { extractQuoted, sendRetrieved, attachConn, cacheIncoming, antivvGet, antivvSet, connNumber, diagStr } = require("../lib/vv");
 
 const FOOTER = `> *ᴘᴏᴡᴇʀᴇᴅ ʙʏ 𝙌𝙐𝙀𝙀𝙉🦋-MD ⚡*`;
 const { resolveChannelJid } = require('../lib/channel');
@@ -63,7 +63,7 @@ cmd({
     }
     antivvSet(num, val === "on");
     return reply(val === "on"
-      ? "✅ *Anti-VV ON ho gaya.*\nAb jo bhi view-once photo/video aayegi, khud khul kar isi chat mein aa jayegi."
+      ? "✅ *Anti-VV ON ho gaya.*\nAb jo bhi view-once photo/video aayegi, khud khul kar isi chat mein aa jayegi.\n[" + diagStr() + "]"
       : "❌ *Anti-VV OFF ho gaya.*");
   } catch (error) {
     console.error("antivv Error:", error);
