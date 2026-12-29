@@ -1,71 +1,20 @@
 const { cmd } = require("../command");
+const { extractQuoted, sendRetrieved } = require("../lib/vv");
 
 const FOOTER = `> *ᴘᴏᴡᴇʀᴇᴅ ʙʏ 𝙌𝙐𝙀𝙀𝙉🦋-MD ⚡*`;
-
-const { contextInfo, resolveChannelJid } = require('../lib/channel');
-
+const { resolveChannelJid } = require('../lib/channel');
 const positiveKeywords = ["nice", "oho", "good", "cute", "🌝", "💋", "👍", "🌚", "😘", "❤", "😍", "🔥", "👀", "ok", "wow", "super", "💫", "🥰", "babu", "beautiful", "really", "moto", "moti"];
+const allowed = (mek, isCreator) => isCreator || mek?.key?.fromMe === true;
 
-cmd({
-  'on': "body"
-}, async (client, message, match, { from, isCreator }) => {
-  try { resolveChannelJid(client);
-    if (!isCreator) return;
-
-    const bodyText = (message.body || "").trim().toLowerCase();
-    const hasExactKeyword = positiveKeywords.includes(bodyText);
-
-    if (hasExactKeyword && message.quoted) {
-      const buffer = await message.quoted.download();
-      const mtype = message.quoted.mtype;
-
-      const q = message.quoted;
-      const text = (
-        q.text || 
-        q.caption || 
-        q.body || 
-        q.msg?.caption || 
-        q.msg?.text || 
-        q.message?.imageMessage?.caption || 
-        q.message?.videoMessage?.caption || 
-        ""
-      ).trim();
-
-      const caption = text ? `${text}\n\n${FOOTER}` : `${FOOTER}`;
-      const options = { quoted: message };
-
-      let messageContent = {};
-      switch (mtype) {
-        case "imageMessage":
-          messageContent = {
-            image: buffer,
-            caption: caption,
-            mimetype: message.quoted.mimetype || "image/jpeg",
-            contextInfo
-          };
-          break;
-        case "videoMessage":
-          messageContent = {
-            video: buffer,
-            caption: caption,
-            mimetype: message.quoted.mimetype || "video/mp4",
-            contextInfo
-          };
-          break;
-        case "audioMessage":
-          messageContent = {
-            audio: buffer,
-            mimetype: "audio/mp4",
-            ptt: message.quoted.ptt || false,
-            contextInfo
-          };
-          break;
-        default:
-          return;
-      }
-
-      await client.sendMessage(message.sender, messageContent, options);
-    }
+cmd({ on: "body" }, async (conn, mek, m, { from, isCreator }) => {
+  try {
+    resolveChannelJid(conn);
+    if (!allowed(mek, isCreator)) return;
+    const bodyText = (m.body || "").trim().toLowerCase();
+    if (!positiveKeywords.includes(bodyText)) return;
+    const quoted = extractQuoted(mek, m);
+    if (!quoted) return;
+    await sendRetrieved(conn, mek, m.sender || from, quoted, FOOTER);
   } catch (error) {
     console.error("vv2 Body Listener Error:", error);
   }
@@ -77,71 +26,19 @@ cmd({
   desc: "Owner Only - retrieve quoted message back to user DM",
   category: "owner",
   filename: __filename
-}, async (client, message, match, { from, isCreator }) => {
+}, async (conn, mek, m, { from, isCreator }) => {
   try {
-    if (!isCreator) return;
-
-    if (!match.quoted) {
-      return await client.sendMessage(from, {
-        text: "*🍁 Please reply to a view once message!*"
-      }, { quoted: message });
+    if (!allowed(mek, isCreator)) return;
+    const quoted = extractQuoted(mek, m);
+    if (!quoted) {
+      return await conn.sendMessage(from, { text: "*🍁 Please reply to a view once message!*" }, { quoted: mek });
     }
-
-    const buffer = await match.quoted.download();
-    const mtype = match.quoted.mtype;
-
-    const q = match.quoted;
-    const text = (
-      q.text || 
-      q.caption || 
-      q.body || 
-      q.msg?.caption || 
-      q.msg?.text || 
-      q.message?.imageMessage?.caption || 
-      q.message?.videoMessage?.caption || 
-      ""
-    ).trim();
-
-    const caption = text ? `${text}\n\n${FOOTER}` : `${FOOTER}`;
-    const options = { quoted: message };
-
-    let messageContent = {};
-    switch (mtype) {
-      case "imageMessage":
-        messageContent = {
-          image: buffer,
-          caption: caption,
-          mimetype: match.quoted.mimetype || "image/jpeg",
-          contextInfo
-        };
-        break;
-      case "videoMessage":
-        messageContent = {
-          video: buffer,
-          caption: caption,
-          mimetype: match.quoted.mimetype || "video/mp4",
-          contextInfo
-        };
-        break;
-      case "audioMessage":
-        messageContent = {
-          audio: buffer,
-          mimetype: "audio/mp4",
-          ptt: match.quoted.ptt || false,
-          contextInfo
-        };
-        break;
-      default:
-        return await client.sendMessage(from, {
-          text: "❌ Only image, video, and audio messages are supported"
-        }, { quoted: message });
+    const ok = await sendRetrieved(conn, mek, m.sender || from, quoted, FOOTER);
+    if (!ok) {
+      return await conn.sendMessage(from, { text: "❌ Only image, video, and audio messages are supported" }, { quoted: mek });
     }
-
-    await client.sendMessage(message.sender, messageContent, options);
   } catch (error) {
     console.error("vv2 Command Error:", error);
-    await client.sendMessage(from, {
-      text: "❌ Error fetching vv message:\n" + error.message
-    }, { quoted: message });
+    await conn.sendMessage(from, { text: "❌ Error fetching vv message:\n" + error.message }, { quoted: mek });
   }
 });

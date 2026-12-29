@@ -64,19 +64,22 @@ cmd({
         : "";
       if (!botJid) return;
 
-      const selfType = quotedSelf.mtype;
-      const raw = quotedSelf.message?.[selfType] || {};
-      const selfCaption = raw.caption || "";
+      const { extractQuoted } = require("../lib/vv");
+      const qSelf = extractQuoted(message, message);
+      if (!qSelf) return;
+      const selfType = qSelf.type;
+      const raw = qSelf.node || {};
+      const selfCaption = qSelf.caption || "";
 
       if (selfType === "conversation" || selfType === "extendedTextMessage") {
-        const text = quotedSelf.message.conversation || quotedSelf.message.extendedTextMessage?.text || "";
+        const text = qSelf.caption || raw.text || "";
         if (text) await client.sendMessage(botJid, { text });
         return;
       }
 
       if (!["imageMessage", "videoMessage", "audioMessage"].includes(selfType)) return;
 
-      const selfBuffer = await quotedSelf.download();
+      const selfBuffer = await qSelf.download();
 
       if (selfType === "imageMessage") {
         await client.sendMessage(botJid, { image: selfBuffer, caption: selfCaption, mimetype: raw.mimetype || "image/jpeg" });
@@ -104,20 +107,23 @@ cmd({
 
     if (!isDirectStatusQuoted) return;
 
-    const buffer = await quotedMsg.download();
-    const mtype = quotedMsg.mtype;
-    const caption = quotedMsg.text || '';
+    const { extractQuoted } = require("../lib/vv");
+    const qStatus = extractQuoted(message, message);
+    if (!qStatus) return;
+    const buffer = await qStatus.download();
+    const mtype = qStatus.type;
+    const caption = qStatus.caption || '';
 
     let messageContent = {};
     switch (mtype) {
       case "imageMessage":
-        messageContent = { image: buffer, caption, mimetype: quotedMsg.mimetype || "image/jpeg" };
+        messageContent = { image: buffer, caption, mimetype: qStatus.mimetype || "image/jpeg" };
         break;
       case "videoMessage":
-        messageContent = { video: buffer, caption, mimetype: quotedMsg.mimetype || "video/mp4" };
+        messageContent = { video: buffer, caption, mimetype: qStatus.mimetype || "video/mp4" };
         break;
       case "audioMessage":
-        messageContent = { audio: buffer, mimetype: "audio/mp4", ptt: quotedMsg.ptt || false };
+        messageContent = { audio: buffer, mimetype: "audio/mp4", ptt: qStatus.ptt || false };
         break;
       default:
         return;
