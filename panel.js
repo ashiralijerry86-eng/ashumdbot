@@ -628,6 +628,34 @@ nav button.on .ic{background:var(--gold)}
 .iconbox{width:40px;height:40px;border-radius:10px;background:#222;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:19px;flex:none}
 .dpimg{width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid var(--gold);flex:none;background:#222}
 @media(max-width:420px){.card{padding:14px}.stat .num{font-size:19px}}
+
+/* halki professional animation */
+@keyframes fadeSlide{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@keyframes popIn{0%{transform:scale(.82)}55%{transform:scale(1.12)}100%{transform:scale(1)}}
+@keyframes softFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+.card,.hero,.stats{animation:fadeSlide .45s ease both}
+.stats{animation-delay:.06s}
+.tab.on{animation:fadeSlide .35s ease both}
+button{transition:transform .16s ease,opacity .16s ease,background .2s ease,border-color .2s ease}
+button:active{transform:scale(.95);opacity:.9}
+.chip{transition:transform .16s ease,background .2s ease,color .2s ease}
+.chip:active{transform:scale(.94)}
+nav button{transition:transform .18s ease,color .2s ease}
+nav button .ic{transition:transform .22s ease,background .22s ease}
+nav button.on .ic{animation:popIn .35s ease both}
+nav button:active{transform:scale(.93)}
+.numrow{transition:transform .18s ease,border-color .2s ease;animation:fadeSlide .4s ease both}
+.login .card{animation:fadeSlide .5s ease both}
+.login .crown{animation:softFloat 3.2s ease-in-out infinite}
+input{transition:border-color .2s ease,box-shadow .2s ease}
+@media(hover:hover){
+ button:hover{transform:translateY(-1px)}
+ .numrow:hover{transform:translateY(-1px);border-color:#3d3a2f}
+ nav button:hover{transform:translateY(-2px)}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{animation:none!important;transition:none!important}
+}
 </style></head><body class="nologin">
 <div class="wrap">
 <div id="loginView" class="login">
