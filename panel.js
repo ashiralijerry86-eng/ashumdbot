@@ -128,7 +128,7 @@ async function act(body){
  if(!d.ok)alert(d.error||'Nahi hua');
  return d;
 }
-async function msgNum(n){var t=prompt(n+' ko message likhein');if(t){var d=await act({type:'message',number:n,text:t});if(d&&d.ok)alert('Message chala gaya')}}
+async function msgNum(n){var t=prompt(n+' ko message likhein');if(t){var d=await act({type:'message',number:n,text:t});if(d&&d.ok)alert('Message WhatsApp par chala gaya')}}
 async function blockNum(n){if(confirm(n+' ko block kar dein?')){var d=await act({type:'block',number:n});if(d&&d.ok)alert('Block ho gaya')}}
 async function removeNum(n){if(confirm(n+' ka bot remove kar dein?')){var d=await act({type:'remove',number:n});if(d&&d.ok){alert('Remove ho gaya');load()}}}
 async function saveLinks(){
