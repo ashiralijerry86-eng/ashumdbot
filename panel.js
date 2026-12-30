@@ -805,7 +805,7 @@ function render(){
  document.getElementById('up').textContent=fmt(d.uptimeSec);
  document.getElementById('rs').textContent=d.restarts;
  document.getElementById('sessCount').textContent=count;
- document.getElementById('ownerLine').textContent='Owner: '+(d.owner||'-');
+ document.getElementById('ownerLine').textContent='Owner: 𝗔𝗦𝗛𝗨'+(d.owner?' · '+d.owner:'');
  document.getElementById('nums').innerHTML=d.numbers.length?d.numbers.map(function(n){
   return '<div class="numrow"><div class="numdp">📱</div><div class="numinfo"><b>'+esc(n.number)+'</b><br><span class="pill">● connected</span>'+(n.since?'<span class="pill grey">⏱ '+ago(n.since)+'</span>':'')+'</div>'+
   '<div class="numbtns"><button class="small" onclick="msgNum(\\''+n.number+'\\')">💬 Message</button> <button class="small ghost" onclick="blockNum(\\''+n.number+'\\')">🚫 Block</button> <button class="small red" onclick="removeNum(\\''+n.number+'\\')">🗑 Remove</button></div></div>';

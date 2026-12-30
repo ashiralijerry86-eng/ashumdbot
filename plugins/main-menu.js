@@ -75,7 +75,7 @@ async (conn, mek, m, { from, args, reply, userConfig }) => {
         });
 
         const BOT_NAME = userConfig?.BOT_NAME || config.BOT_NAME || "QUEEN-MD";
-        const OWNER_NAME = userConfig?.OWNER_NAME || config.OWNER_NAME || "Queen Owner";
+        const OWNER_NAME = userConfig?.OWNER_NAME || config.OWNER_NAME || "𝗔𝗦𝗛𝗨";
         const PREFIX = userConfig?.PREFIX || config.PREFIX || ".";
         const MODE = userConfig?.MODE || config.MODE || "public";
         const VERSION = userConfig?.VERSION || config.VERSION || "1.0.0";
