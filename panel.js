@@ -547,7 +547,7 @@ const PAGE = `<!doctype html><html lang="ur"><head><meta charset="utf-8">
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{--gold:#c9a227;--bg:#101010;--card:#1a1a1a;--line:#2b2b2b;--txt:#f2f2f2;--mut:#a8a8a8}
 body{margin:0;font-family:-apple-system,'Segoe UI',Roboto,Arial,sans-serif;color:var(--txt);background:var(--bg);min-height:100vh;padding:18px 14px 92px;font-size:14px}
-body.nologin{padding-bottom:24px}
+body.nologin{padding-bottom:24px;background:#0c0c0c}
 .wrap{max-width:640px;margin:0 auto}
 .hero{padding:26px 16px 20px;background:var(--card);border:1px solid var(--line);border-radius:22px;text-align:center;position:relative}
 .hero .crown{width:96px;height:96px;margin:0 auto 12px;border-width:3px}
@@ -603,16 +603,27 @@ nav button .ic{display:flex;align-items:center;justify-content:center;width:34px
 nav button.on{color:var(--gold)}
 nav button.on .ic{background:var(--gold)}
 .tab{display:none}.tab.on{display:block}
-.login{max-width:380px;margin:0 auto;text-align:center;min-height:calc(100vh - 48px);display:flex;align-items:center}
-.login .card{width:100%}
-.login .card{padding:36px 26px 26px;border-radius:26px;background:#161616}
-.login .lab{text-align:left;font-size:12px;font-weight:700;letter-spacing:.6px;color:var(--mut);margin:18px 0 7px;text-transform:uppercase}
-.login input{width:100%;padding:12px 16px;font-size:14px;border-radius:999px;background:#101010;text-align:center}
-.login .loginBtn{width:100%;padding:11px;font-size:14px;border-radius:999px;margin-top:14px}
-.login .foot{font-size:11px;color:#777;margin-top:18px;letter-spacing:1.5px}
+.login{max-width:400px;margin:0 auto;text-align:center;min-height:calc(100dvh - 42px);display:flex;align-items:center;padding:8px 0}
+.login .card{width:100%;margin:0;padding:38px 30px 28px;border-radius:24px;background:#151515;border:1px solid #33302a;box-shadow:0 24px 60px rgba(0,0,0,.55);position:relative;overflow:hidden}
+.login .card:before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--gold)}
+.login .crown{width:92px;height:92px;margin-bottom:16px;border:2px solid var(--gold);box-shadow:0 0 0 5px rgba(201,162,39,.10)}
+.login h1{font-size:29px;font-weight:800;letter-spacing:.6px;color:var(--txt);margin:0}
+.login .sub{font-size:11px;letter-spacing:2.6px;color:var(--gold);font-weight:700;margin-top:7px;text-transform:uppercase}
+.login .welcome{font-size:13.5px;color:var(--mut);margin:16px 0 0;line-height:1.55}
+.login .lab{display:block;text-align:left;font-size:11px;font-weight:700;letter-spacing:1px;color:#cfcfcf;margin:24px 0 8px;text-transform:uppercase}
+.login .passwrap{position:relative}
+.login .passwrap .lock{position:absolute;left:15px;top:50%;transform:translateY(-50%);font-size:15px;opacity:.75;pointer-events:none}
+.login input{width:100%;padding:14px 46px 14px 42px;font-size:15px;border-radius:14px;background:#0f0f0f;border:1px solid #343434;text-align:left;letter-spacing:.4px}
+.login input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,162,39,.14)}
+.login .eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);background:none;border:0;padding:8px;font-size:16px;cursor:pointer}
+.login .loginBtn{width:100%;padding:14px;font-size:15px;font-weight:800;letter-spacing:.4px;border-radius:14px;margin-top:16px}
+.login .msg{display:none}
+.login .msg:not(:empty){display:block;min-height:0;margin-top:14px;padding:11px 13px;border-radius:12px;background:rgba(220,60,60,.10);border:1px solid rgba(220,60,60,.35);color:#ffb3b3;font-size:13px;line-height:1.45}
+.login .foot{font-size:10.5px;color:#7d7d7d;margin-top:24px;letter-spacing:1.8px;text-transform:uppercase}
+.login .foot b{color:#b7b7b7}
+@media(max-width:420px){.login .card{padding:32px 22px 24px;border-radius:20px}.login h1{font-size:26px}}
 .crown{width:104px;height:104px;border-radius:50%;margin:0 auto 12px;border:2px solid var(--gold);overflow:hidden}
 .crown img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
-.login h1{font-size:24px;font-weight:700;letter-spacing:.4px;color:var(--txt)}
 .msg{min-height:20px;color:#f0c98a;font-size:13px;margin-top:10px}
 .iconbox{width:40px;height:40px;border-radius:10px;background:#222;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:19px;flex:none}
 .dpimg{width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid var(--gold);flex:none;background:#222}
@@ -622,14 +633,14 @@ nav button.on .ic{background:var(--gold)}
 <div id="loginView" class="login">
  <div class="card">
   <div class="crown"><img src="/queen-dp.jpg" alt="QUEEN-MD"></div>
-  <h1 style="margin:0">👑 QUEEN-MD</h1>
-  <div class="brandline">ADMIN PANEL · POWERED BY ASHU</div><div class="goldline"></div>
-  <p class="mut" style="margin-top:10px">Password likh kar login karein</p>
-  <div class="lab">Password</div>
-  <input id="tok" type="password" placeholder="Panel password likhein">
-  <button class="loginBtn" onclick="login()">Login →</button>
-  <div class="msg" id="tokmsg"></div>
-  <div class="foot">QUEEN-MD · 205 COMMANDS · 10 SERVERS</div>
+  <h1>QUEEN-MD</h1>
+  <div class="sub">Admin Panel</div>
+  <p class="welcome">Welcome back. Panel kholne ke liye<br>apna password likhein.</p>
+  <label class="lab" for="tok">Password</label>
+  <div class="passwrap"><span class="lock">🔒</span><input id="tok" type="password" placeholder="Panel password likhein" autocomplete="current-password"><button type="button" class="eye" aria-label="Password dikhao" onclick="togglePass(this)">👁️</button></div>
+  <button class="loginBtn" onclick="login()">Login</button>
+  <div class="msg" id="tokmsg" role="alert"></div>
+  <div class="foot"><b>Powered by Ashu</b><br><span style="display:inline-block;margin-top:6px">205 Commands · 10 Servers</span></div>
  </div>
 </div>
 <div id="appView" style="display:none">
@@ -736,6 +747,7 @@ async function addGroup(){var v=document.getElementById('grlink').value.trim();i
  var d=await act({type:'addGroup',link:v});if(d&&d.ok){document.getElementById('grlink').value='';alert('Group add ho gaya');load()}}
 async function removeGroup(link){if(confirm('Ye group list se hata dein?')){var d=await act({type:'removeGroup',link:link});if(d&&d.ok)load()}}
 async function applyAll(){var d=await act({type:'applyAll'});if(d&&d.ok)alert('Sab connected numbers par chal raha hai, thodi dair mein ho jayega')}
+function togglePass(b){var i=document.getElementById('tok');var show=i.type==='password';i.type=show?'text':'password';b.textContent=show?'🙈':'👁️';i.focus()}
 async function login(){if(!tok()){document.getElementById('tokmsg').textContent='❌ Password likhein';return}await load(true)}
 async function forgetTok(){LOGGED=false;clearTok();document.getElementById('tok').value='';document.getElementById('tokmsg').textContent='';await load()}
 function logKind(l){var s=String(l.line||l);if(/error|fail|band ho gaya|❌/i.test(s))return'error';if(/warn|reconnect|closed|⚠/i.test(s))return'warning';if(/ho gaya|success|online|✅/i.test(s))return'success';return'info'}
