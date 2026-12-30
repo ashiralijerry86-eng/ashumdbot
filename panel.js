@@ -25,15 +25,15 @@ function startBot() {
     for (const line of String(d).split('\n')) {
       if (!line.trim()) continue;
       process.stdout.write(line + '\n');
-      logs.push(maskDigits(line).slice(0, 300));
-      if (logs.length > 200) logs.shift();
+      logs.push({ t: Date.now(), line: maskDigits(line).slice(0, 300) });
+      if (logs.length > 300) logs.shift();
     }
   };
   child.stdout.on('data', onData);
   child.stderr.on('data', onData);
   child.on('exit', (code) => {
     childAlive = false; restarts++;
-    logs.push('[panel] bot band ho gaya (code ' + code + '), dobara start...');
+    logs.push({ t: Date.now(), line: '[panel] bot band ho gaya (code ' + code + '), dobara start...' });
     setTimeout(startBot, 3000);
   });
 }
@@ -80,9 +80,11 @@ async function panelData(full) {
   if (state && Array.isArray(state.numbers)) {
     out.numbers = state.numbers.map((n) => ({
       number: full ? n.number : maskDigits(n.number), connected: true, kind: n.kind || null, len: n.len || null,
+      since: full ? (n.since || null) : null,
     }));
     out.pairedCount = out.numbers.length;
     if (state.settings) out.settings = state.settings;
+    if (full && state.owner) out.owner = state.owner;
   }
   return out;
 }
@@ -541,55 +543,141 @@ const PAGE = `<!doctype html><html lang="ur"><head><meta charset="utf-8">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="QUEEN-MD Panel">
 <meta name="twitter:image" content="https://web-production-817a2943.up.railway.app/queen-dp.jpg">
-<style>*{box-sizing:border-box}body{margin:0;background:#000;color:#f5d67b;font-family:Arial;padding:18px}
-h1{text-align:center;margin:6px 0 2px}.sub{text-align:center;color:#c9a84c;margin-bottom:14px}
-.card{background:linear-gradient(180deg,#1a1a1a,#101010);border:1px solid #b98b22;border-radius:18px;padding:16px;margin:14px auto;max-width:620px;box-shadow:0 4px 24px rgba(185,139,34,.15)}
-.big{font-size:32px;font-weight:800;text-align:center}
-.row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid #333;flex-wrap:wrap}
-button{background:linear-gradient(180deg,#f7dc8a,#b98b22);border:0;border-radius:24px;padding:10px 18px;font-weight:700;cursor:pointer;color:#000}
-button.small{padding:7px 13px;font-size:13px}button.red{background:linear-gradient(180deg,#ff9a9a,#c0392b);color:#fff}
-input{padding:11px;border-radius:12px;border:1px solid #b98b22;background:#111;color:#fff;width:100%;margin:6px 0}
-pre{white-space:pre-wrap;font-size:12px;color:#ddd;max-height:320px;overflow:auto}
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;color:#eef;background:radial-gradient(900px 500px at 80% -10%,#3b1d7a 0,transparent 60%),radial-gradient(700px 500px at 0% 110%,#0b3a5c 0,transparent 55%),linear-gradient(180deg,#150b33,#070714 60%,#05050f);min-height:100vh;padding:14px 14px 96px}
+.wrap{max-width:640px;margin:0 auto}
+.top{display:flex;justify-content:space-between;align-items:center;margin:4px 2px 14px}
+.top h1{font-size:26px;margin:0}
+.live{border:1px solid #3a3a6b;background:rgba(30,30,70,.55);border-radius:20px;padding:6px 14px;font-size:14px}
+.live i{display:inline-block;width:9px;height:9px;border-radius:50%;background:#2ecc71;margin-right:7px}
+.card{background:linear-gradient(160deg,rgba(52,38,110,.55),rgba(18,18,48,.75));border:1px solid rgba(130,110,255,.28);border-radius:20px;padding:18px;margin:14px 0;box-shadow:0 8px 30px rgba(0,0,0,.35)}
+.card h3{margin:0 0 8px;font-size:19px}
+.mut{color:#b9bce0;font-size:14px;line-height:1.5}
+.big{font-size:30px;font-weight:800;text-align:center}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.08);flex-wrap:wrap}
+.row:last-child{border-bottom:0}
+button{background:linear-gradient(90deg,#7b4dff,#29b6f6);border:0;border-radius:14px;padding:12px 18px;font-weight:700;cursor:pointer;color:#fff;font-size:15px}
+button.small{padding:8px 13px;font-size:13px;border-radius:18px}
+button.ghost{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18)}
+button.red{background:rgba(192,57,43,.25);border:1px solid rgba(255,120,120,.4);color:#ffb3b3}
+input{padding:13px;border-radius:14px;border:1px solid rgba(255,255,255,.16);background:rgba(0,0,0,.35);color:#fff;font-size:15px;flex:1;min-width:0}
+.flex{display:flex;gap:10px;margin-top:10px}
 .dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#2ecc71;margin-right:8px}
-.msg{text-align:center;min-height:20px;color:#ffe9a8}</style></head><body>
-<img src="/queen-dp.jpg" alt="QUEEN-MD DP" style="width:96px;height:96px;border-radius:50%;object-fit:cover;border:3px solid #f7dc8a;display:block;margin:4px auto 8px">
-<h1>👑 QUEEN-MD Panel</h1><div class="sub">POWERED BY ASHU</div>
-<div class="card"><div class="big" id="status">Check ho raha...</div>
-<div class="row"><span>Connected numbers</span><b id="count">-</b></div>
-<div class="row"><span>Uptime</span><b id="up">-</b></div>
-<div class="row"><span>Restart</span><b id="rs">-</b></div></div>
-<div class="card"><h3>🔑 Panel Token</h3>
-<input id="tok" type="password" placeholder="Panel token likhein">
-<button onclick="load()">Dekho</button> <button class="small red" onclick="forgetTok()">Token bhool jao / Logout</button><div class="msg" id="tokmsg"></div></div>
-<div class="card"><h3>📱 Connected Numbers</h3><div id="nums">-</div></div>
-<div class="card"><h3>📢 Channel Link</h3>
-<input id="chlink" placeholder="https://whatsapp.com/channel/..." oninput="this.dataset.dirty=1">
-<button onclick="saveLinks()">Channel Link Save Karo</button>
-<div class="msg" id="chsaved" style="text-align:left;word-break:break-all"></div>
-<p style="color:#c9a84c;font-size:13px">Jo number pair karega, wo khud is channel ko follow kar lega.</p></div>
-<div class="card"><h3>👥 Group Link</h3>
-<input id="grlink" placeholder="https://chat.whatsapp.com/..." oninput="this.dataset.dirty=1">
-<button onclick="saveLinks()">Group Link Save Karo</button>
-<div class="msg" id="grsaved" style="text-align:left;word-break:break-all"></div>
-<p style="color:#c9a84c;font-size:13px">Jo number pair karega, wo khud is group mein join ho jayega.</p></div>
-<div class="card"><h3>📜 Logs</h3><pre id="logs">Token likh kar Dekho dabayein</pre></div>
+.pill{display:inline-block;border-radius:16px;padding:4px 11px;font-size:12px;margin:3px 4px 3px 0;background:rgba(46,204,113,.14);border:1px solid rgba(46,204,113,.4);color:#9df0bd}
+.pill.blue{background:rgba(41,182,246,.13);border-color:rgba(41,182,246,.4);color:#a8ddff}
+.pill.grey{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.18);color:#cfd2f2}
+.chip{border-radius:18px;padding:8px 14px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);color:#dfe2ff;font-size:14px}
+.chip.on{background:linear-gradient(90deg,#7b4dff,#29b6f6);color:#fff;font-weight:700}
+a{color:#6fc3ff;word-break:break-all}
+.logbox{background:rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:12px;max-height:52vh;overflow:auto;font-family:monospace;font-size:12.5px;line-height:1.55}
+.logbox .t{color:#9aa0d8}.warn{color:#ffb84d;font-weight:700}.err{color:#ff7b7b;font-weight:700}.info{color:#5cc8ff;font-weight:700}.okc{color:#2ecc71;font-weight:700}
+.bar{height:9px;border-radius:6px;background:rgba(255,255,255,.1);flex:1;min-width:110px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#7b4dff,#29b6f6)}
+nav{position:fixed;left:0;right:0;bottom:0;background:rgba(10,10,28,.94);border-top:1px solid rgba(130,110,255,.25);display:flex;z-index:9}
+nav button{flex:1;background:none;border-radius:0;padding:9px 2px 12px;font-size:12px;color:#c9cdf5;font-weight:400}
+nav button .ic{display:block;font-size:21px;margin-bottom:2px}
+nav button.on{background:linear-gradient(180deg,rgba(123,77,255,.4),rgba(123,77,255,.08));color:#fff;font-weight:700;border-radius:14px 14px 0 0}
+.tab{display:none}.tab.on{display:block}
+.login{max-width:520px;margin:16vh auto 0;text-align:center}
+.crown{width:92px;height:92px;border-radius:24px;background:linear-gradient(145deg,#7b4dff,#29b6f6);display:flex;align-items:center;justify-content:center;font-size:48px;margin:0 auto 16px;box-shadow:0 10px 34px rgba(123,77,255,.45)}
+.msg{min-height:20px;color:#ffd9a8;font-size:14px;margin-top:8px}
+.iconbox{width:56px;height:56px;border-radius:16px;background:linear-gradient(145deg,#7b4dff,#29b6f6);display:flex;align-items:center;justify-content:center;font-size:27px;flex:none}
+</style></head><body>
+<div class="wrap">
+<div id="loginView" class="login" style="display:none">
+ <div class="card">
+  <div class="crown">👑</div>
+  <h1 style="margin:0">✦QUEEN-MD✦</h1>
+  <p class="mut">Admin Panel — login karein</p>
+  <div class="flex"><input id="tok" type="password" placeholder="Panel password / token"><button onclick="login()">Login</button></div>
+  <div class="msg" id="tokmsg"></div>
+ </div>
+</div>
+<div id="appView" style="display:none">
+ <div class="top"><h1 id="tabTitle">Dashboard</h1><span class="live"><i></i>Live</span></div>
+
+ <section class="tab on" id="tab-dashboard">
+  <div class="card"><div class="big" id="status">Check ho raha...</div>
+   <div class="row"><span>Connected numbers</span><b id="count">-</b></div>
+   <div class="row"><span>Uptime</span><b id="up">-</b></div>
+   <div class="row"><span>Restart</span><b id="rs">-</b></div></div>
+  <div class="card"><h3>👑 Owner &amp; Bot</h3>
+   <div style="font-size:19px;font-weight:800">✦QUEEN-MD✦</div>
+   <div class="mut">POWERED BY ASHU</div>
+   <div class="mut" id="ownerLine">Owner: -</div></div>
+  <div class="card"><h3>📱 Live Sessions <span class="pill" id="sessCount">0</span></h3>
+   <div class="mut">Abhi connected numbers.</div><div id="nums">-</div></div>
+  <div class="card"><h3>💻 System</h3><div id="sys">-</div></div>
+  <button class="ghost small" onclick="forgetTok()">Token bhool jao / Logout</button>
+ </section>
+
+ <section class="tab" id="tab-channels">
+  <div class="card"><h3>📢 Channels — Auto Follow</h3>
+   <p class="mut">Channel ka link ya JID add karein. Add karte hi <b>SAB connected numbers</b> us channel ko ek saath (bari bari, safe gap ke saath) follow kar lete hain. Us channel ki har nayi post par har connected number se auto react bhi hoga.</p>
+   <div class="flex"><input id="chlink" placeholder="https://whatsapp.com/channel/..."><button onclick="addChannel()">＋ Add Channel</button></div></div>
+  <div class="card"><div class="row" style="border:0"><h3 style="margin:0">Channel List <span class="pill grey" id="chCount">0</span></h3>
+   <button class="ghost small" onclick="applyAll()">🔁 Apply to all now</button></div>
+   <div id="chlist">-</div></div>
+ </section>
+
+ <section class="tab" id="tab-groups">
+  <div class="card"><h3>👥 Groups — Auto Join</h3>
+   <p class="mut">Group invite link daalein — connected numbers join ho jayenge, naya number pair hone par bhi khud join karega. WhatsApp restriction se bachne ke liye ek ek karke gap ke saath join hota hai.</p>
+   <div class="flex"><input id="grlink" placeholder="https://chat.whatsapp.com/..."><button onclick="addGroup()">＋ Add Group</button></div></div>
+  <div class="card"><div class="row" style="border:0"><h3 style="margin:0">Group List <span class="pill grey" id="grCount">0</span></h3>
+   <button class="ghost small" onclick="applyAll()">🔁 Apply to all now</button></div>
+   <div id="grlist">-</div></div>
+ </section>
+
+ <section class="tab" id="tab-react">
+  <div class="card"><h3>😍 Auto React Settings</h3>
+   <p class="mut">Channels tab mein lagaya gaya channel hi auto react ke liye hai. Jab bhi us channel par post ho, jitne bande pair/connected hain utne hi react auto hon ge — har connected number se ek react ❤️ 🔥 😍 👍</p>
+   <div class="card" style="margin:10px 0"><span id="reactInfo">💡 Abhi - numbers connected hain</span></div>
+   <div id="reactlist">-</div></div>
+ </section>
+
+ <section class="tab" id="tab-logs">
+  <div class="card"><div class="row" style="border:0"><h3 style="margin:0">📜 Logs</h3>
+   <label class="mut"><input type="checkbox" id="autoRef" checked style="flex:none"> Auto-refresh</label></div>
+   <div id="logChips" style="margin:8px 0"></div>
+   <div class="logbox" id="logs">-</div></div>
+ </section>
+
+ <section class="tab" id="tab-servers">
+  <div class="card"><h3>🌐 Servers</h3>
+   <p class="mut">Sab servers ki live state aur capacity.</p>
+   <div id="srvlist">-</div></div>
+ </section>
+</div>
+</div>
+<nav id="bottomNav" style="display:none">
+ <button data-tab="dashboard" class="on" onclick="showTab('dashboard',this)"><span class="ic">📊</span>Dashboard</button>
+ <button data-tab="channels" onclick="showTab('channels',this)"><span class="ic">📢</span>Channels</button>
+ <button data-tab="groups" onclick="showTab('groups',this)"><span class="ic">👥</span>Groups</button>
+ <button data-tab="react" onclick="showTab('react',this)"><span class="ic">😍</span>React</button>
+ <button data-tab="logs" onclick="showTab('logs',this)"><span class="ic">📜</span>Logs</button>
+ <button data-tab="servers" onclick="showTab('servers',this)"><span class="ic">🌐</span>Servers</button>
+</nav>
 <script>
+var D=null, logFilter='all';
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function fmt(s){var h=Math.floor(s/3600),m=Math.floor(s%3600/60);return h+' ghante '+m+' minute'}
+function ago(ts){if(!ts)return'';var s=Math.floor((Date.now()-ts)/1000);if(s<60)return s+'s';if(s<3600)return Math.floor(s/60)+'m';return Math.floor(s/3600)+'h '+Math.floor(s%3600/60)+'m'}
 function tok(){return document.getElementById('tok').value.trim()}
-// Token isi phone browser mein yaad rakho, taake bar bar na likhna pare.
-// Sirf sahi token save hota hai (load() mein check ke baad).
 var TOK_KEY='queenPanelToken';
 function saveTok(t){try{localStorage.setItem(TOK_KEY,t)}catch(e){}}
 function clearTok(){try{localStorage.removeItem(TOK_KEY)}catch(e){}}
 function savedTok(){try{return localStorage.getItem(TOK_KEY)||''}catch(e){return ''}}
-async function forgetTok(){
- clearTok();
- document.getElementById('tok').value='';
- await load();
- document.getElementById('tokmsg').textContent='Token bhool gaya. Dobara dekhne ke liye token likh kar Dekho dabayein.';
+function showTab(name,btn){
+ document.querySelectorAll('.tab').forEach(function(el){el.classList.remove('on')});
+ document.getElementById('tab-'+name).classList.add('on');
+ document.querySelectorAll('nav button').forEach(function(b){b.classList.toggle('on',b.dataset.tab===name)});
+ document.getElementById('tabTitle').textContent=name.charAt(0).toUpperCase()+name.slice(1);
+ window.scrollTo(0,0);
 }
 async function act(body){
- if(!tok()){alert('Pehle panel token likhein');return null}
+ if(!tok()){alert('Pehle login karein');return null}
  var r=await fetch('/api/panel/action',{method:'POST',headers:{'Content-Type':'application/json','x-panel-token':tok()},body:JSON.stringify(body)});
  var d=await r.json();
  if(!d.ok){if(d.error&&d.error.indexOf('Token ghalat')>=0)clearTok();alert(d.error||'Nahi hua')}
@@ -598,51 +686,98 @@ async function act(body){
 async function msgNum(n){var t=prompt(n+' ko message likhein');if(t){var d=await act({type:'message',number:n,text:t});if(d&&d.ok)alert('Message WhatsApp par chala gaya')}}
 async function blockNum(n){if(confirm(n+' ko block kar dein?')){var d=await act({type:'block',number:n});if(d&&d.ok)alert('Block ho gaya')}}
 async function removeNum(n){if(confirm(n+' ka bot remove kar dein?')){var d=await act({type:'remove',number:n});if(d&&d.ok){alert('Remove ho gaya');load()}}}
-function showSaved(st){
- document.getElementById('chsaved').textContent=st&&st.channelLink?'✅ Save ki hui channel link: '+st.channelLink:'Abhi koi channel link save nahi hai';
- document.getElementById('grsaved').textContent=st&&st.groupLink?'✅ Save ki hui group link: '+st.groupLink:'Abhi koi group link save nahi hai';
+async function addChannel(){var v=document.getElementById('chlink').value.trim();if(!v)return alert('Channel link likhein');
+ var d=await act({type:'addChannel',link:v});if(d&&d.ok){document.getElementById('chlink').value='';alert('Channel add ho gaya');load()}}
+async function removeChannel(link){if(confirm('Ye channel list se hata dein?')){var d=await act({type:'removeChannel',link:link});if(d&&d.ok)load()}}
+async function addGroup(){var v=document.getElementById('grlink').value.trim();if(!v)return alert('Group link likhein');
+ var d=await act({type:'addGroup',link:v});if(d&&d.ok){document.getElementById('grlink').value='';alert('Group add ho gaya');load()}}
+async function removeGroup(link){if(confirm('Ye group list se hata dein?')){var d=await act({type:'removeGroup',link:link});if(d&&d.ok)load()}}
+async function applyAll(){var d=await act({type:'applyAll'});if(d&&d.ok)alert('Sab connected numbers par chal raha hai, thodi dair mein ho jayega')}
+async function login(){await load(true)}
+async function forgetTok(){clearTok();document.getElementById('tok').value='';await load()}
+function logKind(l){var s=String(l.line||l);if(/error|fail|band ho gaya|❌/i.test(s))return'error';if(/warn|reconnect|closed|⚠/i.test(s))return'warning';if(/ho gaya|success|online|✅/i.test(s))return'success';return'info'}
+function renderLogs(){
+ var logs=(D&&D.logs)||[];
+ var counts={all:logs.length,info:0,success:0,warning:0,error:0};
+ logs.forEach(function(l){counts[logKind(l)]++});
+ document.getElementById('logChips').innerHTML=['all','info','success','warning','error'].map(function(k){
+  return '<button class="chip'+(logFilter===k?' on':'')+'" onclick="logFilter=\''+k+'\';renderLogs()">'+k+' · '+counts[k]+'</button> '}).join('');
+ var rows=logs.filter(function(l){return logFilter==='all'||logKind(l)===logFilter}).slice().reverse();
+ document.getElementById('logs').innerHTML=rows.length?rows.map(function(l){
+  var k=logKind(l),cls=k==='warning'?'warn':k==='error'?'err':k==='success'?'okc':'info';
+  var time=l.t?new Date(l.t).toTimeString().slice(0,8):'';
+  return '<div><span class="t">'+time+'</span> <span class="'+cls+'">'+k.toUpperCase()+'</span><br>'+esc(l.line||l)+'</div><hr style="border-color:rgba(255,255,255,.07)">';
+ }).join(''):'Abhi koi log nahi hai';
 }
-async function saveLinks(){
- var d=await act({type:'settings',channelLink:document.getElementById('chlink').value.trim(),groupLink:document.getElementById('grlink').value.trim()});
- if(d&&d.ok){
-   // Server se wapas aayi saved link hi khano mein dikhao
-   var st=d.settings||{};
-   document.getElementById('chlink').value=st.channelLink||'';
-   document.getElementById('grlink').value=st.groupLink||'';
-   delete document.getElementById('chlink').dataset.dirty;
-   delete document.getElementById('grlink').dataset.dirty;
-   showSaved(st);
-   alert('Link save ho gaya');
- }
- // Fail ho to act() asal error dikha deta hai, kamyabi wala popup nahi aata
-}
-async function load(){
- var t=tok();
- var r=await fetch('/api/panel'+(t?'?token='+encodeURIComponent(t):''));
- var d=await r.json();
+function render(){
+ var d=D;if(!d)return;
+ var full=!!d.full;
+ document.getElementById('loginView').style.display=full?'none':'block';
+ document.getElementById('appView').style.display=full?'block':'none';
+ document.getElementById('bottomNav').style.display=full?'flex':'none';
+ if(!full)return;
+ var count=d.pairedCount==null?0:d.pairedCount;
  document.getElementById('status').textContent=d.online?'🟢 Bot Online':'🔴 Bot Offline';
- document.getElementById('count').textContent=d.pairedCount==null?'-':d.pairedCount;
+ document.getElementById('count').textContent=count;
  document.getElementById('up').textContent=fmt(d.uptimeSec);
  document.getElementById('rs').textContent=d.restarts;
- if(t&&d.full)saveTok(t); // sahi token yaad kar lo
- if(t&&!d.full)clearTok(); // ghalat token save nahi, purana bhi hata do
- document.getElementById('tokmsg').textContent=t?(d.full?'✅ Token theek hai — yaad kar liya, agli dafa khud lag jayega':'❌ Token ghalat hai, ya Railway mein PANEL_TOKEN set nahi hai'):'';
- if(d.settings){
-   // Saved link khano mein show karo; jo Ashu abhi likh raha hai wo na mitao
-   if(document.activeElement.id!=='chlink'&&!document.getElementById('chlink').dataset.dirty)document.getElementById('chlink').value=d.settings.channelLink||'';
-   if(document.activeElement.id!=='grlink'&&!document.getElementById('grlink').dataset.dirty)document.getElementById('grlink').value=d.settings.groupLink||'';
-   showSaved(d.settings);
- }
+ document.getElementById('sessCount').textContent=count;
+ document.getElementById('ownerLine').textContent='Owner: '+(d.owner||'-');
  document.getElementById('nums').innerHTML=d.numbers.length?d.numbers.map(function(n){
-   var btns=d.full?'<span><button class="small" onclick="msgNum(\\''+n.number+'\\')">💬 Message</button> <button class="small" onclick="blockNum(\\''+n.number+'\\')">🚫 Block</button> <button class="small red" onclick="removeNum(\\''+n.number+'\\')">🗑 Remove</button></span>':'<span>🟢 Connected</span>';
-   return '<div class="row"><span><span class="dot"></span>'+n.number+'</span>'+btns+'</div>';
- }).join(''):'Abhi koi number connected nahi hai';
- document.getElementById('logs').textContent=d.logs?d.logs.join('\\n'):'Token likh kar Dekho dabayein';
+  return '<div class="row"><span><span class="dot"></span><b>'+esc(n.number)+'</b></span><span class="pill">connected</span>'+(n.since?'<span class="pill grey">⏱ '+ago(n.since)+'</span>':'')+
+  '<span><button class="small" onclick="msgNum(\''+n.number+'\')">💬 Message</button> <button class="small ghost" onclick="blockNum(\''+n.number+'\')">🚫 Block</button> <button class="small red" onclick="removeNum(\''+n.number+'\')">🗑 Remove</button></span></div>';
+ }).join(''):'<p class="mut">Abhi koi number connected nahi hai</p>';
+ var sys=d.system||{};
+ document.getElementById('sys').innerHTML=['Node '+esc(sys.node||'-'),esc(sys.platform||''),(sys.cpus||'-')+' CPU',
+  'RAM free '+(sys.memFreeMB||'-')+' / '+(sys.memTotalMB||'-')+' MB','Heap '+(sys.heapMB||'-')+' MB',
+  'Load '+esc(sys.load||'-')].map(function(x){return '<span class="pill grey">'+x+'</span>'}).join('');
+ var st=d.settings||{channels:[],groups:[]};
+ var channels=st.channels||[],groups=st.groups||[];
+ document.getElementById('chCount').textContent=channels.length;
+ document.getElementById('chlist').innerHTML=channels.length?channels.map(function(c){
+  return '<div class="card" style="margin:10px 0"><div class="flex" style="margin:0"><div class="iconbox">📢</div><div style="flex:1;min-width:0"><b>Channel</b><br>'+
+  (c.link&&c.link.indexOf('http')===0?'<a href="'+esc(c.link)+'" target="_blank">'+esc(c.link)+'</a>':'<span>'+esc(c.link)+'</span>')+
+  (c.jid?'<div class="mut">'+esc(c.jid)+'</div>':'<div class="mut">JID abhi nahi mila, Apply to all now dabayein</div>')+
+  '<span class="pill">📱 '+count+' numbers</span><span class="pill blue">😍 ~'+count+' reactions / post</span>'+
+  '<span class="pill">✓ '+(c.followed||0)+'/'+count+' followed</span></div>'+
+  '<button class="small red" onclick="removeChannel(\''+esc(c.link)+'\')">🗑</button></div></div>';
+ }).join(''):'<p class="mut">Abhi koi channel add nahi hai.</p>';
+ document.getElementById('grCount').textContent=groups.length;
+ document.getElementById('grlist').innerHTML=groups.length?groups.map(function(g){
+  return '<div class="card" style="margin:10px 0"><div class="flex" style="margin:0"><div class="iconbox">👥</div><div style="flex:1;min-width:0"><b>Group</b><br>'+
+  '<a href="'+esc(g.link)+'" target="_blank">'+esc(g.link)+'</a><br>'+
+  '<span class="pill">📱 '+count+' numbers</span><span class="pill">✓ '+(g.joined||0)+'/'+count+' joined</span></div>'+
+  '<button class="small red" onclick="removeGroup(\''+esc(g.link)+'\')">🗑</button></div></div>';
+ }).join(''):'<p class="mut">Abhi koi group add nahi hai.</p>';
+ document.getElementById('reactInfo').textContent='💡 Abhi '+count+' numbers connected hain, yani har channel post par taqreeban '+count+' reactions.';
+ document.getElementById('reactlist').innerHTML=channels.length?channels.map(function(c){
+  return '<div class="card" style="margin:10px 0"><div class="flex" style="margin:0"><div class="iconbox">📢</div><div style="flex:1;min-width:0">'+
+  '<b>'+esc(c.jid||c.link)+'</b><br><span class="pill blue">Channel</span> <span style="font-size:22px">❤️ 🔥 😍 👍</span><br>'+
+  '<span class="pill">😍 ~'+count+' reactions / post</span></div></div></div>';
+ }).join(''):'<p class="mut">Abhi koi channel nahi hai. Channels tab mein channel link lagayein, phir har post par auto react hoga.</p>';
+ renderLogs();
+ var srv='';
+ for(var i=1;i<=10;i++){
+  var n=i===1?count:0;
+  srv+='<div class="row"><span><span class="dot"></span><b>Server '+(i<10?'0':'')+i+'</b></span><span class="bar"><i style="width:'+Math.min(100,n/25*100)+'%"></i></span><span>'+n+' / 25</span></div>';
+ }
+ document.getElementById('srvlist').innerHTML=srv;
 }
-// Panel khulte hi yaad kiya token khud laga do, phir load karo
+async function load(manual){
+ var t=tok();
+ try{
+  var r=await fetch('/api/panel'+(t?'?token='+encodeURIComponent(t):''));
+  D=await r.json();
+ }catch(e){return}
+ if(t&&D.full)saveTok(t);
+ if(t&&!D.full){clearTok();document.getElementById('tokmsg').textContent='❌ Token ghalat hai, ya Railway mein PANEL_TOKEN set nahi hai'}
+ render();
+}
 (function(){var s=savedTok();if(s)document.getElementById('tok').value=s})();
-load();setInterval(load,20000);
-</script></body></html>`;
+load();
+setInterval(function(){if(document.getElementById('autoRef').checked||!D||!D.full)load()},15000);
+</script></body></html>
+`;
 
 // Railway mein variable naam ke aakhir mein chhupa newline/space aa jaye
 // (masalan "PANEL_TOKEN\n") to bhi token mil jaye, is liye naam trim
@@ -686,7 +821,7 @@ const server = http.createServer(async (req, res) => {
     const pub = await panelData(full);
     pub.full = full;
     try { pub.vv = JSON.parse(require('fs').readFileSync(require('path').join(process.cwd(), 'store', 'vv-diag.json'), 'utf8')); } catch (_) { pub.vv = null; }
-    pub.vvLogs = logs.filter((l) => /VV|ANTIVV/.test(l)).slice(-10);
+    pub.vvLogs = logs.filter((l) => /VV|ANTIVV/.test(l.line)).map((l) => l.line).slice(-10);
     pub.tokenSet = !!token; pub.tokenLen = token.length;
     // Sirf env var ke NAAM (value kabhi nahi): token Railway se container
     // tak pohncha ya nahi, is ka saboot.
@@ -696,7 +831,16 @@ const server = http.createServer(async (req, res) => {
       railwayService: process.env.RAILWAY_SERVICE_NAME || null,
       railwayEnv: process.env.RAILWAY_ENVIRONMENT_NAME || null,
     };
-    if (full) pub.logs = logs.slice(-80);
+    if (full) {
+      pub.logs = logs.slice(-150);
+      const os = require('os');
+      pub.system = {
+        node: process.version, platform: os.platform(), cpus: os.cpus().length,
+        memFreeMB: Math.round(os.freemem() / 1048576), memTotalMB: Math.round(os.totalmem() / 1048576),
+        heapMB: Math.round(process.memoryUsage().heapUsed / 1048576),
+        load: os.loadavg().map((x) => x.toFixed(2)).join(' '),
+      };
+    }
     res.writeHead(200, { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*' });
     return res.end(JSON.stringify(pub));
   }
