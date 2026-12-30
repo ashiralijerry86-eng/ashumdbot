@@ -107,7 +107,7 @@ pre{white-space:pre-wrap;font-size:12px;color:#ddd;max-height:320px;overflow:aut
 <div class="row"><span>Restart</span><b id="rs">-</b></div></div>
 <div class="card"><h3>🔑 Panel Token</h3>
 <input id="tok" type="password" placeholder="Panel token likhein">
-<button onclick="load()">Dekho</button><div class="msg" id="tokmsg"></div></div>
+<button onclick="load()">Dekho</button> <button class="small red" onclick="forgetTok()">Token bhool jao / Logout</button><div class="msg" id="tokmsg"></div></div>
 <div class="card"><h3>📱 Connected Numbers</h3><div id="nums">-</div></div>
 <div class="card"><h3>📢 Channel Link</h3>
 <input id="chlink" placeholder="https://whatsapp.com/channel/...">
@@ -121,11 +121,23 @@ pre{white-space:pre-wrap;font-size:12px;color:#ddd;max-height:320px;overflow:aut
 <script>
 function fmt(s){var h=Math.floor(s/3600),m=Math.floor(s%3600/60);return h+' ghante '+m+' minute'}
 function tok(){return document.getElementById('tok').value.trim()}
+// Token isi phone browser mein yaad rakho, taake bar bar na likhna pare.
+// Sirf sahi token save hota hai (load() mein check ke baad).
+var TOK_KEY='queenPanelToken';
+function saveTok(t){try{localStorage.setItem(TOK_KEY,t)}catch(e){}}
+function clearTok(){try{localStorage.removeItem(TOK_KEY)}catch(e){}}
+function savedTok(){try{return localStorage.getItem(TOK_KEY)||''}catch(e){return ''}}
+async function forgetTok(){
+ clearTok();
+ document.getElementById('tok').value='';
+ await load();
+ document.getElementById('tokmsg').textContent='Token bhool gaya. Dobara dekhne ke liye token likh kar Dekho dabayein.';
+}
 async function act(body){
  if(!tok()){alert('Pehle panel token likhein');return null}
  var r=await fetch('/api/panel/action',{method:'POST',headers:{'Content-Type':'application/json','x-panel-token':tok()},body:JSON.stringify(body)});
  var d=await r.json();
- if(!d.ok)alert(d.error||'Nahi hua');
+ if(!d.ok){if(d.error&&d.error.indexOf('Token ghalat')>=0)clearTok();alert(d.error||'Nahi hua')}
  return d;
 }
 async function msgNum(n){var t=prompt(n+' ko message likhein');if(t){var d=await act({type:'message',number:n,text:t});if(d&&d.ok)alert('Message WhatsApp par chala gaya')}}
@@ -143,7 +155,9 @@ async function load(){
  document.getElementById('count').textContent=d.pairedCount==null?'-':d.pairedCount;
  document.getElementById('up').textContent=fmt(d.uptimeSec);
  document.getElementById('rs').textContent=d.restarts;
- document.getElementById('tokmsg').textContent=t?(d.full?'✅ Token theek hai':'❌ Token ghalat hai, ya Railway mein PANEL_TOKEN set nahi hai'):'';
+ if(t&&d.full)saveTok(t); // sahi token yaad kar lo
+ if(t&&!d.full)clearTok(); // ghalat token save nahi, purana bhi hata do
+ document.getElementById('tokmsg').textContent=t?(d.full?'✅ Token theek hai — yaad kar liya, agli dafa khud lag jayega':'❌ Token ghalat hai, ya Railway mein PANEL_TOKEN set nahi hai'):'';
  if(d.settings){
    if(document.activeElement.id!=='chlink')document.getElementById('chlink').value=d.settings.channelLink||'';
    if(document.activeElement.id!=='grlink')document.getElementById('grlink').value=d.settings.groupLink||'';
@@ -154,6 +168,8 @@ async function load(){
  }).join(''):'Abhi koi number connected nahi hai';
  document.getElementById('logs').textContent=d.logs?d.logs.join('\\n'):'Token likh kar Dekho dabayein';
 }
+// Panel khulte hi yaad kiya token khud laga do, phir load karo
+(function(){var s=savedTok();if(s)document.getElementById('tok').value=s})();
 load();setInterval(load,20000);
 </script></body></html>`;
 
