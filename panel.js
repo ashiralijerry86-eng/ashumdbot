@@ -615,6 +615,7 @@ nav button.on .ic{background:var(--gold)}
 .login h1{font-size:24px;font-weight:700;letter-spacing:.4px;color:var(--txt)}
 .msg{min-height:20px;color:#f0c98a;font-size:13px;margin-top:10px}
 .iconbox{width:40px;height:40px;border-radius:10px;background:#222;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:19px;flex:none}
+.dpimg{width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid var(--gold);flex:none;background:#222}
 @media(max-width:420px){.card{padding:14px}.stat .num{font-size:19px}}
 </style></head><body class="nologin">
 <div class="wrap">
@@ -703,6 +704,7 @@ nav button.on .ic{background:var(--gold)}
 <script>
 var D=null, logFilter='all', LOGGED=false;
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function dpHtml(dp,emoji){return '<div class="numdp" style="position:relative;overflow:hidden">'+emoji+(dp?'<img src="'+esc(dp)+'" alt="" onerror="this.remove()" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%">':'')+'</div>'}
 function fmt(s){var h=Math.floor(s/3600),m=Math.floor(s%3600/60);return h+' ghante '+m+' minute'}
 function ago(ts){if(!ts)return'';var s=Math.floor((Date.now()-ts)/1000);if(s<60)return s+'s';if(s<3600)return Math.floor(s/60)+'m';return Math.floor(s/3600)+'h '+Math.floor(s%3600/60)+'m'}
 function tok(){return document.getElementById('tok').value.trim()}
@@ -776,7 +778,7 @@ function render(){
  var channels=st.channels||[],groups=st.groups||[];
  document.getElementById('chCount').textContent=channels.length;
  document.getElementById('chlist').innerHTML=channels.length?channels.map(function(c){
-  return '<div class="card" style="margin:10px 0"><div class="flex" style="margin:0"><div class="iconbox">📢</div><div style="flex:1;min-width:0"><b>Channel</b><br>'+
+  return '<div class="card" style="margin:10px 0"><div class="flex" style="margin:0">'+dpHtml(c.dp,'👑')+'<div style="flex:1;min-width:0"><b>'+esc(c.name||'Channel')+'</b><br>'+
   (c.link&&c.link.indexOf('http')===0?'<a href="'+esc(c.link)+'" target="_blank">'+esc(c.link)+'</a>':'<span>'+esc(c.link)+'</span>')+
   (c.jid?'<div class="mut">'+esc(c.jid)+'</div>':'<div class="mut">JID abhi nahi mila, Apply to all now dabayein</div>')+
   '<span class="pill">📱 '+count+' numbers</span><span class="pill blue">😍 ~'+count+' reactions / post</span>'+
@@ -785,15 +787,15 @@ function render(){
  }).join(''):'<p class="mut">Abhi koi channel add nahi hai.</p>';
  document.getElementById('grCount').textContent=groups.length;
  document.getElementById('grlist').innerHTML=groups.length?groups.map(function(g){
-  return '<div class="card" style="margin:10px 0"><div class="flex" style="margin:0"><div class="iconbox">👥</div><div style="flex:1;min-width:0"><b>Group</b><br>'+
+  return '<div class="card" style="margin:10px 0"><div class="flex" style="margin:0">'+dpHtml(g.dp,'👥')+'<div style="flex:1;min-width:0"><b>'+esc(g.name||'Group')+'</b><br>'+
   '<a href="'+esc(g.link)+'" target="_blank">'+esc(g.link)+'</a><br>'+
   '<span class="pill">📱 '+count+' numbers</span><span class="pill">✓ '+(g.joined||0)+'/'+count+' joined</span></div>'+
   '<button class="small red" onclick="removeGroup(\\''+esc(g.link)+'\\')">🗑</button></div></div>';
  }).join(''):'<p class="mut">Abhi koi group add nahi hai.</p>';
  document.getElementById('reactInfo').textContent='💡 Abhi '+count+' numbers connected hain, yani har channel post par taqreeban '+count+' reactions.';
  document.getElementById('reactlist').innerHTML=channels.length?channels.map(function(c){
-  return '<div class="card" style="margin:10px 0"><div class="flex" style="margin:0"><div class="iconbox">📢</div><div style="flex:1;min-width:0">'+
-  '<b>'+esc(c.jid||c.link)+'</b><br><span class="pill blue">Channel</span> <span style="font-size:22px">❤️ 🔥 😍 👍</span><br>'+
+  return '<div class="card" style="margin:10px 0"><div class="flex" style="margin:0">'+dpHtml(c.dp,'👑')+'<div style="flex:1;min-width:0">'+
+  '<b>'+esc(c.name||c.jid||c.link)+'</b><br><span class="pill blue">Channel</span> <span style="font-size:22px">❤️ 🔥 😍 👍</span><br>'+
   '<span class="pill">😍 ~'+count+' reactions / post</span></div></div></div>';
  }).join(''):'<p class="mut">Abhi koi channel nahi hai. Channels tab mein channel link lagayein, phir har post par auto react hoga.</p>';
  renderLogs();
