@@ -585,7 +585,7 @@ nav button.on{background:linear-gradient(180deg,rgba(123,77,255,.4),rgba(123,77,
 .iconbox{width:56px;height:56px;border-radius:16px;background:linear-gradient(145deg,#7b4dff,#29b6f6);display:flex;align-items:center;justify-content:center;font-size:27px;flex:none}
 </style></head><body>
 <div class="wrap">
-<div id="loginView" class="login" style="display:none">
+<div id="loginView" class="login">
  <div class="card">
   <div class="crown">👑</div>
   <h1 style="margin:0">✦QUEEN-MD✦</h1>
@@ -701,7 +701,7 @@ function renderLogs(){
  var counts={all:logs.length,info:0,success:0,warning:0,error:0};
  logs.forEach(function(l){counts[logKind(l)]++});
  document.getElementById('logChips').innerHTML=['all','info','success','warning','error'].map(function(k){
-  return '<button class="chip'+(logFilter===k?' on':'')+'" onclick="logFilter=\''+k+'\';renderLogs()">'+k+' · '+counts[k]+'</button> '}).join('');
+  return '<button class="chip'+(logFilter===k?' on':'')+'" onclick="logFilter=\\''+k+'\\';renderLogs()">'+k+' · '+counts[k]+'</button> '}).join('');
  var rows=logs.filter(function(l){return logFilter==='all'||logKind(l)===logFilter}).slice().reverse();
  document.getElementById('logs').innerHTML=rows.length?rows.map(function(l){
   var k=logKind(l),cls=k==='warning'?'warn':k==='error'?'err':k==='success'?'okc':'info';
@@ -725,7 +725,7 @@ function render(){
  document.getElementById('ownerLine').textContent='Owner: '+(d.owner||'-');
  document.getElementById('nums').innerHTML=d.numbers.length?d.numbers.map(function(n){
   return '<div class="row"><span><span class="dot"></span><b>'+esc(n.number)+'</b></span><span class="pill">connected</span>'+(n.since?'<span class="pill grey">⏱ '+ago(n.since)+'</span>':'')+
-  '<span><button class="small" onclick="msgNum(\''+n.number+'\')">💬 Message</button> <button class="small ghost" onclick="blockNum(\''+n.number+'\')">🚫 Block</button> <button class="small red" onclick="removeNum(\''+n.number+'\')">🗑 Remove</button></span></div>';
+  '<span><button class="small" onclick="msgNum(\\''+n.number+'\\')">💬 Message</button> <button class="small ghost" onclick="blockNum(\\''+n.number+'\\')">🚫 Block</button> <button class="small red" onclick="removeNum(\\''+n.number+'\\')">🗑 Remove</button></span></div>';
  }).join(''):'<p class="mut">Abhi koi number connected nahi hai</p>';
  var sys=d.system||{};
  document.getElementById('sys').innerHTML=['Node '+esc(sys.node||'-'),esc(sys.platform||''),(sys.cpus||'-')+' CPU',
@@ -740,14 +740,14 @@ function render(){
   (c.jid?'<div class="mut">'+esc(c.jid)+'</div>':'<div class="mut">JID abhi nahi mila, Apply to all now dabayein</div>')+
   '<span class="pill">📱 '+count+' numbers</span><span class="pill blue">😍 ~'+count+' reactions / post</span>'+
   '<span class="pill">✓ '+(c.followed||0)+'/'+count+' followed</span></div>'+
-  '<button class="small red" onclick="removeChannel(\''+esc(c.link)+'\')">🗑</button></div></div>';
+  '<button class="small red" onclick="removeChannel(\\''+esc(c.link)+'\\')">🗑</button></div></div>';
  }).join(''):'<p class="mut">Abhi koi channel add nahi hai.</p>';
  document.getElementById('grCount').textContent=groups.length;
  document.getElementById('grlist').innerHTML=groups.length?groups.map(function(g){
   return '<div class="card" style="margin:10px 0"><div class="flex" style="margin:0"><div class="iconbox">👥</div><div style="flex:1;min-width:0"><b>Group</b><br>'+
   '<a href="'+esc(g.link)+'" target="_blank">'+esc(g.link)+'</a><br>'+
   '<span class="pill">📱 '+count+' numbers</span><span class="pill">✓ '+(g.joined||0)+'/'+count+' joined</span></div>'+
-  '<button class="small red" onclick="removeGroup(\''+esc(g.link)+'\')">🗑</button></div></div>';
+  '<button class="small red" onclick="removeGroup(\\''+esc(g.link)+'\\')">🗑</button></div></div>';
  }).join(''):'<p class="mut">Abhi koi group add nahi hai.</p>';
  document.getElementById('reactInfo').textContent='💡 Abhi '+count+' numbers connected hain, yani har channel post par taqreeban '+count+' reactions.';
  document.getElementById('reactlist').innerHTML=channels.length?channels.map(function(c){
