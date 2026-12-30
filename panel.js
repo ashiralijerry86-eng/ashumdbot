@@ -726,7 +726,7 @@ async function act(body){
  if(!d.ok){if(d.error&&d.error.indexOf('Token ghalat')>=0)clearTok();alert(d.error||'Nahi hua')}
  return d;
 }
-async function msgNum(n){var t=prompt(n+' ko message likhein');if(t){var d=await act({type:'message',number:n,text:t});if(d&&d.ok)alert('Message WhatsApp par chala gaya')}}
+function msgNum(n){var d=String(n).replace(/[^0-9]/g,'');if(d)window.open('https://wa.me/'+d,'_blank')}
 async function blockNum(n){if(confirm(n+' ko block kar dein?')){var d=await act({type:'block',number:n});if(d&&d.ok)alert('Block ho gaya')}}
 async function removeNum(n){if(confirm(n+' ka bot remove kar dein?')){var d=await act({type:'remove',number:n});if(d&&d.ok){alert('Remove ho gaya');load()}}}
 async function addChannel(){var v=document.getElementById('chlink').value.trim();if(!v)return alert('Channel link likhein');
