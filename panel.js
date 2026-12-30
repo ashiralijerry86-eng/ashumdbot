@@ -660,13 +660,13 @@ nav button.on{background:linear-gradient(180deg,rgba(123,77,255,.4),rgba(123,77,
  <button data-tab="servers" onclick="showTab('servers',this)"><span class="ic">🌐</span>Servers</button>
 </nav>
 <script>
-var D=null, logFilter='all';
+var D=null, logFilter='all', LOGGED=false;
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function fmt(s){var h=Math.floor(s/3600),m=Math.floor(s%3600/60);return h+' ghante '+m+' minute'}
 function ago(ts){if(!ts)return'';var s=Math.floor((Date.now()-ts)/1000);if(s<60)return s+'s';if(s<3600)return Math.floor(s/60)+'m';return Math.floor(s/3600)+'h '+Math.floor(s%3600/60)+'m'}
 function tok(){return document.getElementById('tok').value.trim()}
 var TOK_KEY='queenPanelToken';
-function saveTok(t){try{localStorage.setItem(TOK_KEY,t)}catch(e){}}
+function saveTok(t){clearTok()}
 function clearTok(){try{localStorage.removeItem(TOK_KEY)}catch(e){}}
 function savedTok(){try{return localStorage.getItem(TOK_KEY)||''}catch(e){return ''}}
 function showTab(name,btn){
@@ -693,8 +693,8 @@ async function addGroup(){var v=document.getElementById('grlink').value.trim();i
  var d=await act({type:'addGroup',link:v});if(d&&d.ok){document.getElementById('grlink').value='';alert('Group add ho gaya');load()}}
 async function removeGroup(link){if(confirm('Ye group list se hata dein?')){var d=await act({type:'removeGroup',link:link});if(d&&d.ok)load()}}
 async function applyAll(){var d=await act({type:'applyAll'});if(d&&d.ok)alert('Sab connected numbers par chal raha hai, thodi dair mein ho jayega')}
-async function login(){await load(true)}
-async function forgetTok(){clearTok();document.getElementById('tok').value='';await load()}
+async function login(){if(!tok()){document.getElementById('tokmsg').textContent='❌ Password likhein';return}await load(true)}
+async function forgetTok(){LOGGED=false;clearTok();document.getElementById('tok').value='';document.getElementById('tokmsg').textContent='';await load()}
 function logKind(l){var s=String(l.line||l);if(/error|fail|band ho gaya|❌/i.test(s))return'error';if(/warn|reconnect|closed|⚠/i.test(s))return'warning';if(/ho gaya|success|online|✅/i.test(s))return'success';return'info'}
 function renderLogs(){
  var logs=(D&&D.logs)||[];
@@ -764,16 +764,16 @@ function render(){
  document.getElementById('srvlist').innerHTML=srv;
 }
 async function load(manual){
- var t=tok();
+ var t=(manual||LOGGED)?tok():'';
  try{
   var r=await fetch('/api/panel'+(t?'?token='+encodeURIComponent(t):''));
   D=await r.json();
  }catch(e){return}
- if(t&&D.full)saveTok(t);
- if(t&&!D.full){clearTok();document.getElementById('tokmsg').textContent='❌ Token ghalat hai, ya Railway mein PANEL_TOKEN set nahi hai'}
+ if(t&&D.full){LOGGED=true;saveTok(t);document.getElementById('tokmsg').textContent=''}
+ if(t&&!D.full){LOGGED=false;clearTok();document.getElementById('tokmsg').textContent='❌ Token ghalat hai, ya Railway mein PANEL_TOKEN set nahi hai'}
  render();
 }
-(function(){var s=savedTok();if(s)document.getElementById('tok').value=s})();
+clearTok();document.getElementById('tok').addEventListener('keydown',function(e){if(e.key==='Enter')login()});
 load();
 setInterval(function(){if(document.getElementById('autoRef').checked||!D||!D.full)load()},15000);
 </script></body></html>
