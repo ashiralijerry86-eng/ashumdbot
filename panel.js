@@ -596,9 +596,13 @@ nav button{background:none;border:0;border-radius:10px;padding:9px 1px;font-size
 nav button .ic{display:block;font-size:18px;margin-bottom:3px}
 nav button.on{color:#161300;background:var(--gold)}
 .tab{display:none}.tab.on{display:block}
-.login{max-width:400px;margin:10vh auto 0;text-align:center}
-.login .card{padding:28px 22px}
-.crown{width:64px;height:64px;border-radius:50%;margin:0 auto 12px;border:2px solid var(--gold);overflow:hidden}
+.login{max-width:380px;margin:8vh auto 0;text-align:center}
+.login .card{padding:34px 26px 28px;border-top:3px solid var(--gold);border-radius:16px}
+.login .lab{text-align:left;font-size:12px;font-weight:700;letter-spacing:.6px;color:var(--mut);margin:18px 0 7px;text-transform:uppercase}
+.login input{width:100%;padding:13px 14px;font-size:15px;border-radius:10px}
+.login .loginBtn{width:100%;padding:13px;font-size:15px;border-radius:10px;margin-top:14px}
+.login .foot{font-size:11px;color:#777;margin-top:18px;letter-spacing:1.5px}
+.crown{width:78px;height:78px;border-radius:50%;margin:0 auto 12px;border:2px solid var(--gold);overflow:hidden}
 .crown img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
 .login h1{font-size:24px;font-weight:700;letter-spacing:.4px;color:var(--txt)}
 .msg{min-height:20px;color:#f0c98a;font-size:13px;margin-top:10px}
@@ -609,11 +613,14 @@ nav button.on{color:#161300;background:var(--gold)}
 <div id="loginView" class="login">
  <div class="card">
   <div class="crown"><img src="/queen-dp.jpg" alt="QUEEN-MD"></div>
-  <h1 style="margin:0">QUEEN-MD</h1>
-  <div class="brandline">POWERED BY ASHU</div>
-  <p class="mut">Admin Panel — login karein</p>
-  <div class="flex"><input id="tok" type="password" placeholder="Panel password / token"><button onclick="login()">👑 Login</button></div>
+  <h1 style="margin:0">👑 QUEEN-MD</h1>
+  <div class="brandline">ADMIN PANEL · POWERED BY ASHU</div>
+  <p class="mut" style="margin-top:12px">🔒 Password likh kar login karein</p>
+  <div class="lab">Password</div>
+  <input id="tok" type="password" placeholder="Panel password likhein">
+  <button class="loginBtn" onclick="login()">Login →</button>
   <div class="msg" id="tokmsg"></div>
+  <div class="foot">QUEEN-MD · 205 COMMANDS · 10 SERVERS</div>
  </div>
 </div>
 <div id="appView" style="display:none">
