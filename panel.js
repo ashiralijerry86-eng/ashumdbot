@@ -157,9 +157,19 @@ async function load(){
 load();setInterval(load,20000);
 </script></body></html>`;
 
+// Railway mein variable naam ke aakhir mein chhupa newline/space aa jaye
+// (masalan "PANEL_TOKEN\n") to bhi token mil jaye, is liye naam trim
+// karke match karte hain.
+function panelToken() {
+  for (const k of Object.keys(process.env)) {
+    if (k.trim() === 'PANEL_TOKEN') return (process.env[k] || '').trim();
+  }
+  return '';
+}
+
 const server = http.createServer(async (req, res) => {
   const url = new URL(req.url, 'http://x');
-  const token = (process.env.PANEL_TOKEN || '').trim();
+  const token = panelToken();
   if (url.pathname === '/panel') {
     res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
     return res.end(PAGE);
