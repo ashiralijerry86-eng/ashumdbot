@@ -79,7 +79,7 @@ async function panelData(full) {
   const state = await bridge('/state');
   if (state && Array.isArray(state.numbers)) {
     out.numbers = state.numbers.map((n) => ({
-      number: full ? n.number : maskDigits(n.number), connected: true,
+      number: full ? n.number : maskDigits(n.number), connected: true, kind: n.kind || null, len: n.len || null,
     }));
     out.pairedCount = out.numbers.length;
     if (state.settings) out.settings = state.settings;
