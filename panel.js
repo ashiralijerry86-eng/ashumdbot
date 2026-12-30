@@ -187,6 +187,14 @@ const server = http.createServer(async (req, res) => {
     try { pub.vv = JSON.parse(require('fs').readFileSync(require('path').join(process.cwd(), 'store', 'vv-diag.json'), 'utf8')); } catch (_) { pub.vv = null; }
     pub.vvLogs = logs.filter((l) => /VV|ANTIVV/.test(l)).slice(-10);
     pub.tokenSet = !!token; pub.tokenLen = token.length;
+    // Sirf env var ke NAAM (value kabhi nahi): token Railway se container
+    // tak pohncha ya nahi, is ka saboot.
+    pub.envDiag = {
+      hasPanelTokenKey: Object.prototype.hasOwnProperty.call(process.env, 'PANEL_TOKEN'),
+      panelLikeKeys: Object.keys(process.env).filter((k) => /PANEL|TOKEN/i.test(k)),
+      railwayService: process.env.RAILWAY_SERVICE_NAME || null,
+      railwayEnv: process.env.RAILWAY_ENVIRONMENT_NAME || null,
+    };
     if (full) pub.logs = logs.slice(-80);
     res.writeHead(200, { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*' });
     return res.end(JSON.stringify(pub));
