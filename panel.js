@@ -546,11 +546,12 @@ const PAGE = `<!doctype html><html lang="ur"><head><meta charset="utf-8">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{--gold:#c9a227;--bg:#101010;--card:#1a1a1a;--line:#2b2b2b;--txt:#f2f2f2;--mut:#a8a8a8}
-body{margin:0;font-family:-apple-system,'Segoe UI',Roboto,Arial,sans-serif;color:var(--txt);background:var(--bg);min-height:100vh;padding:16px 14px 24px 86px;font-size:14px}
-body.nologin{padding-left:14px}
+body{margin:0;font-family:-apple-system,'Segoe UI',Roboto,Arial,sans-serif;color:var(--txt);background:var(--bg);min-height:100vh;padding:18px 14px 92px;font-size:14px}
+body.nologin{padding-bottom:24px}
 .wrap{max-width:640px;margin:0 auto}
-.hero{display:flex;align-items:center;gap:12px;padding:8px 2px 4px;text-align:left}
-.hero .crown{width:48px;height:48px;margin:0;flex:none}
+.hero{display:flex;align-items:center;gap:12px;padding:14px;background:var(--card);border:1px solid var(--line);border-top:2px solid var(--gold);border-radius:14px;text-align:left}
+.hero .crown{width:52px;height:52px;margin:0;flex:none}
+.hero .sp{flex:1}
 .hero h2{margin:0;font-size:22px;font-weight:700;letter-spacing:.4px;color:var(--txt)}
 .brandline{font-size:11px;letter-spacing:2px;color:var(--gold);font-weight:600;margin-top:4px}
 .top{display:flex;justify-content:space-between;align-items:center;margin:14px 2px 10px}
@@ -558,7 +559,7 @@ body.nologin{padding-left:14px}
 .live{border:1px solid var(--line);background:var(--card);color:var(--mut);border-radius:999px;padding:4px 11px;font-size:12px;font-weight:600}
 .live i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#2ecc71;margin-right:6px}
 .stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:10px 0}
-.stat{text-align:center;border:1px solid var(--line);border-radius:12px;padding:14px 6px;background:var(--card)}
+.stat{text-align:center;border:1px solid var(--line);border-top:2px solid var(--gold);border-radius:12px;padding:13px 6px;background:var(--card)}
 .stat .num{font-size:22px;font-weight:700;color:var(--txt)}
 .stat .lab{margin-top:3px;font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.8px}
 .stat .ic{font-size:16px;display:block;margin-bottom:4px}
@@ -568,7 +569,7 @@ body.nologin{padding-left:14px}
 .big{font-size:20px;font-weight:700;text-align:center;color:var(--txt)}
 .row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid var(--line);flex-wrap:wrap;font-size:14px}
 .row:last-child{border-bottom:0}
-button{background:var(--gold);border:1px solid var(--gold);border-radius:8px;padding:8px 14px;font-weight:600;cursor:pointer;color:#161300;font-size:13.5px}
+button{background:var(--gold);border:1px solid var(--gold);border-radius:8px;padding:7px 12px;font-weight:600;cursor:pointer;color:#161300;font-size:13.5px}
 button:active{opacity:.85}
 button.small{padding:6px 11px;font-size:12.5px}
 button.ghost{background:transparent;border:1px solid var(--line);color:var(--txt)}
@@ -589,18 +590,16 @@ a{color:#e3c86a;word-break:break-all}
 .logbox .t{color:#7d7d7d}.warn{color:#ffb84d}.err{color:#ff7b7b}.info{color:#e3c86a}.okc{color:#2ecc71}
 .bar{height:8px;border-radius:999px;background:#262626;flex:1;min-width:100px;overflow:hidden}
 .bar i{display:block;height:100%;background:var(--gold);border-radius:999px}
-nav{position:fixed;left:0;top:0;bottom:0;width:72px;background:#141414;border-right:1px solid var(--line);display:flex;flex-direction:column;z-index:9;padding:14px 6px calc(14px + env(safe-area-inset-bottom));gap:4px}
-nav .sideDp{width:40px;height:40px;border-radius:50%;border:2px solid var(--gold);overflow:hidden;margin:0 auto 12px;flex:none}
-nav .sideDp img{width:100%;height:100%;object-fit:cover;display:block}
-nav button{background:none;border:0;border-radius:10px;padding:9px 1px;font-size:10px;color:var(--mut);font-weight:600}
-nav button .ic{display:block;font-size:18px;margin-bottom:3px}
-nav button.on{color:#161300;background:var(--gold)}
+nav{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));max-width:640px;margin:0 auto;background:#161616;border:1px solid var(--line);border-radius:16px;display:flex;flex-direction:row;z-index:9;padding:6px;gap:2px}
+nav button{flex:1;background:none;border:0;border-radius:11px;padding:7px 1px;font-size:10px;color:var(--mut);font-weight:600}
+nav button .ic{display:block;font-size:17px;margin-bottom:2px}
+nav button.on{color:var(--gold);background:rgba(201,162,39,.13)}
 .tab{display:none}.tab.on{display:block}
-.login{max-width:380px;margin:8vh auto 0;text-align:center}
-.login .card{padding:34px 26px 28px;border-top:3px solid var(--gold);border-radius:16px}
+.login{max-width:380px;margin:9vh auto 0;text-align:center}
+.login .card{padding:32px 24px 24px;border-top:2px solid var(--gold);border-radius:16px;background:#161616}
 .login .lab{text-align:left;font-size:12px;font-weight:700;letter-spacing:.6px;color:var(--mut);margin:18px 0 7px;text-transform:uppercase}
-.login input{width:100%;padding:13px 14px;font-size:15px;border-radius:10px}
-.login .loginBtn{width:100%;padding:13px;font-size:15px;border-radius:10px;margin-top:14px}
+.login input{width:100%;padding:12px 13px;font-size:14px;border-radius:9px;background:#101010}
+.login .loginBtn{width:100%;padding:11px;font-size:14px;border-radius:9px;margin-top:12px}
 .login .foot{font-size:11px;color:#777;margin-top:18px;letter-spacing:1.5px}
 .crown{width:78px;height:78px;border-radius:50%;margin:0 auto 12px;border:2px solid var(--gold);overflow:hidden}
 .crown img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
@@ -615,7 +614,7 @@ nav button.on{color:#161300;background:var(--gold)}
   <div class="crown"><img src="/queen-dp.jpg" alt="QUEEN-MD"></div>
   <h1 style="margin:0">👑 QUEEN-MD</h1>
   <div class="brandline">ADMIN PANEL · POWERED BY ASHU</div>
-  <p class="mut" style="margin-top:12px">🔒 Password likh kar login karein</p>
+  <p class="mut" style="margin-top:10px">Password likh kar login karein</p>
   <div class="lab">Password</div>
   <input id="tok" type="password" placeholder="Panel password likhein">
   <button class="loginBtn" onclick="login()">Login →</button>
@@ -624,8 +623,8 @@ nav button.on{color:#161300;background:var(--gold)}
  </div>
 </div>
 <div id="appView" style="display:none">
- <div class="hero"><div class="crown"><img src="/queen-dp.jpg" alt="QUEEN-MD"></div><div><h2>👑 QUEEN-MD</h2><div class="brandline">ADMIN PANEL · POWERED BY ASHU</div></div></div>
- <div class="top"><h1 id="tabTitle">Dashboard</h1><span class="live"><i></i>Live</span></div>
+ <div class="hero"><div class="crown"><img src="/queen-dp.jpg" alt="QUEEN-MD"></div><div><h2>👑 QUEEN-MD</h2><div class="brandline">ADMIN PANEL · POWERED BY ASHU</div></div><div class="sp"></div><span class="live"><i></i>Online</span></div>
+ <div class="top"><h1 id="tabTitle">Dashboard</h1></div>
 
  <section class="tab on" id="tab-dashboard">
   <div class="card"><div class="big" id="status">Check ho raha...</div>
@@ -685,7 +684,6 @@ nav button.on{color:#161300;background:var(--gold)}
 </div>
 </div>
 <nav id="bottomNav" style="display:none">
- <div class="sideDp"><img src="/queen-dp.jpg" alt="QUEEN-MD"></div>
  <button data-tab="dashboard" class="on" onclick="showTab('dashboard',this)"><span class="ic">🏠</span>Home</button>
  <button data-tab="channels" onclick="showTab('channels',this)"><span class="ic">📢</span>Channel</button>
  <button data-tab="groups" onclick="showTab('groups',this)"><span class="ic">👥</span>Group</button>
