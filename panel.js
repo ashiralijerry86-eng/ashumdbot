@@ -549,32 +549,39 @@ const PAGE = `<!doctype html><html lang="ur"><head><meta charset="utf-8">
 body{margin:0;font-family:-apple-system,'Segoe UI',Roboto,Arial,sans-serif;color:var(--txt);background:var(--bg);min-height:100vh;padding:18px 14px 92px;font-size:14px}
 body.nologin{padding-bottom:24px}
 .wrap{max-width:640px;margin:0 auto}
-.hero{display:flex;align-items:center;gap:12px;padding:14px;background:var(--card);border:1px solid var(--line);border-top:2px solid var(--gold);border-radius:14px;text-align:left}
-.hero .crown{width:52px;height:52px;margin:0;flex:none}
+.hero{padding:26px 16px 20px;background:var(--card);border:1px solid var(--line);border-radius:22px;text-align:center;position:relative}
+.hero .crown{width:96px;height:96px;margin:0 auto 12px;border-width:3px}
+.goldline{width:56px;height:3px;border-radius:99px;background:var(--gold);margin:10px auto 0}
+.hero .live{position:absolute;top:14px;right:14px}
 .hero .sp{flex:1}
-.hero h2{margin:0;font-size:22px;font-weight:700;letter-spacing:.4px;color:var(--txt)}
+.hero h2{margin:0;font-size:26px;font-weight:700;letter-spacing:.4px;color:var(--txt)}
 .brandline{font-size:11px;letter-spacing:2px;color:var(--gold);font-weight:600;margin-top:4px}
 .top{display:flex;justify-content:space-between;align-items:center;margin:14px 2px 10px}
 .top h1{font-size:19px;margin:0;font-weight:700}
 .live{border:1px solid var(--line);background:var(--card);color:var(--mut);border-radius:999px;padding:4px 11px;font-size:12px;font-weight:600}
 .live i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#2ecc71;margin-right:6px}
-.stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:10px 0}
-.stat{text-align:center;border:1px solid var(--line);border-top:2px solid var(--gold);border-radius:12px;padding:13px 6px;background:var(--card)}
+.stats{display:grid;grid-template-columns:1fr 1fr 1fr;margin:12px 0;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:6px 0}
+.stat{text-align:center;padding:12px 6px}
+.stat+.stat{border-left:1px solid var(--line)}
 .stat .num{font-size:22px;font-weight:700;color:var(--txt)}
 .stat .lab{margin-top:3px;font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.8px}
 .stat .ic{font-size:16px;display:block;margin-bottom:4px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:12px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;margin:12px 0}
+.numrow{display:flex;align-items:center;gap:11px;background:#141414;border:1px solid var(--line);border-radius:18px;padding:12px;margin:10px 0;flex-wrap:wrap}
+.numdp{width:44px;height:44px;border-radius:50%;background:#262626;border:2px solid var(--gold);display:flex;align-items:center;justify-content:center;font-size:19px;flex:none}
+.numinfo{flex:1;min-width:120px}
+.numbtns{display:flex;gap:6px;flex-wrap:wrap}
 .card h3{margin:0 0 10px;font-size:15px;font-weight:700;color:var(--txt)}
 .mut{color:var(--mut);font-size:13px;line-height:1.55}
 .big{font-size:20px;font-weight:700;text-align:center;color:var(--txt)}
 .row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid var(--line);flex-wrap:wrap;font-size:14px}
 .row:last-child{border-bottom:0}
-button{background:var(--gold);border:1px solid var(--gold);border-radius:8px;padding:7px 12px;font-weight:600;cursor:pointer;color:#161300;font-size:13.5px}
+button{background:var(--gold);border:1px solid var(--gold);border-radius:999px;padding:6px 13px;font-weight:600;cursor:pointer;color:#161300;font-size:13.5px}
 button:active{opacity:.85}
-button.small{padding:6px 11px;font-size:12.5px}
-button.ghost{background:transparent;border:1px solid var(--line);color:var(--txt)}
-button.red{background:transparent;border:1px solid #5a2b2b;color:#f0a3a3}
-input{padding:9px 12px;border-radius:8px;border:1px solid var(--line);background:#121212;color:var(--txt);font-size:14px;flex:1;min-width:0;outline:none}
+button.small{padding:5px 11px;font-size:12px;border-radius:999px}
+button.ghost{background:#2a2a2a;border:1px solid #3a3a3a;color:#ddd}
+button.red{background:#2a2a2a;border:1px solid #3a3a3a;color:#f0a3a3}
+input{padding:9px 14px;border-radius:999px;border:1px solid var(--line);background:#121212;color:var(--txt);font-size:14px;flex:1;min-width:0;outline:none}
 input:focus{border-color:var(--gold)}
 input::placeholder{color:#6f6f6f}
 .flex{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
@@ -590,18 +597,20 @@ a{color:#e3c86a;word-break:break-all}
 .logbox .t{color:#7d7d7d}.warn{color:#ffb84d}.err{color:#ff7b7b}.info{color:#e3c86a}.okc{color:#2ecc71}
 .bar{height:8px;border-radius:999px;background:#262626;flex:1;min-width:100px;overflow:hidden}
 .bar i{display:block;height:100%;background:var(--gold);border-radius:999px}
-nav{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));max-width:640px;margin:0 auto;background:#161616;border:1px solid var(--line);border-radius:16px;display:flex;flex-direction:row;z-index:9;padding:6px;gap:2px}
-nav button{flex:1;background:none;border:0;border-radius:11px;padding:7px 1px;font-size:10px;color:var(--mut);font-weight:600}
-nav button .ic{display:block;font-size:17px;margin-bottom:2px}
-nav button.on{color:var(--gold);background:rgba(201,162,39,.13)}
+nav{position:fixed;left:14px;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));max-width:600px;margin:0 auto;background:#1c1c1c;border:1px solid #333;border-radius:999px;display:flex;flex-direction:row;z-index:9;padding:7px;gap:2px;box-shadow:0 10px 30px rgba(0,0,0,.55)}
+nav button{flex:1;background:none;border:0;border-radius:999px;padding:5px 1px;font-size:9.5px;color:var(--mut);font-weight:600}
+nav button .ic{display:flex;align-items:center;justify-content:center;width:34px;height:34px;margin:0 auto 2px;border-radius:50%;font-size:16px}
+nav button.on{color:var(--gold)}
+nav button.on .ic{background:var(--gold)}
 .tab{display:none}.tab.on{display:block}
-.login{max-width:380px;margin:9vh auto 0;text-align:center}
-.login .card{padding:32px 24px 24px;border-top:2px solid var(--gold);border-radius:16px;background:#161616}
+.login{max-width:380px;margin:0 auto;text-align:center;min-height:calc(100vh - 48px);display:flex;align-items:center}
+.login .card{width:100%}
+.login .card{padding:36px 26px 26px;border-radius:26px;background:#161616}
 .login .lab{text-align:left;font-size:12px;font-weight:700;letter-spacing:.6px;color:var(--mut);margin:18px 0 7px;text-transform:uppercase}
-.login input{width:100%;padding:12px 13px;font-size:14px;border-radius:9px;background:#101010}
-.login .loginBtn{width:100%;padding:11px;font-size:14px;border-radius:9px;margin-top:12px}
+.login input{width:100%;padding:12px 16px;font-size:14px;border-radius:999px;background:#101010;text-align:center}
+.login .loginBtn{width:100%;padding:11px;font-size:14px;border-radius:999px;margin-top:14px}
 .login .foot{font-size:11px;color:#777;margin-top:18px;letter-spacing:1.5px}
-.crown{width:78px;height:78px;border-radius:50%;margin:0 auto 12px;border:2px solid var(--gold);overflow:hidden}
+.crown{width:104px;height:104px;border-radius:50%;margin:0 auto 12px;border:2px solid var(--gold);overflow:hidden}
 .crown img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
 .login h1{font-size:24px;font-weight:700;letter-spacing:.4px;color:var(--txt)}
 .msg{min-height:20px;color:#f0c98a;font-size:13px;margin-top:10px}
@@ -613,7 +622,7 @@ nav button.on{color:var(--gold);background:rgba(201,162,39,.13)}
  <div class="card">
   <div class="crown"><img src="/queen-dp.jpg" alt="QUEEN-MD"></div>
   <h1 style="margin:0">👑 QUEEN-MD</h1>
-  <div class="brandline">ADMIN PANEL · POWERED BY ASHU</div>
+  <div class="brandline">ADMIN PANEL · POWERED BY ASHU</div><div class="goldline"></div>
   <p class="mut" style="margin-top:10px">Password likh kar login karein</p>
   <div class="lab">Password</div>
   <input id="tok" type="password" placeholder="Panel password likhein">
@@ -623,7 +632,7 @@ nav button.on{color:var(--gold);background:rgba(201,162,39,.13)}
  </div>
 </div>
 <div id="appView" style="display:none">
- <div class="hero"><div class="crown"><img src="/queen-dp.jpg" alt="QUEEN-MD"></div><div><h2>👑 QUEEN-MD</h2><div class="brandline">ADMIN PANEL · POWERED BY ASHU</div></div><div class="sp"></div><span class="live"><i></i>Online</span></div>
+ <div class="hero"><span class="live"><i></i>Online</span><div class="crown"><img src="/queen-dp.jpg" alt="QUEEN-MD"></div><h2>👑 QUEEN-MD</h2><div class="brandline">ADMIN PANEL · POWERED BY ASHU</div><div class="goldline"></div></div>
  <div class="top"><h1 id="tabTitle">Dashboard</h1></div>
 
  <section class="tab on" id="tab-dashboard">
@@ -756,8 +765,8 @@ function render(){
  document.getElementById('sessCount').textContent=count;
  document.getElementById('ownerLine').textContent='Owner: '+(d.owner||'-');
  document.getElementById('nums').innerHTML=d.numbers.length?d.numbers.map(function(n){
-  return '<div class="row"><span><span class="dot"></span><b>'+esc(n.number)+'</b></span><span class="pill">connected</span>'+(n.since?'<span class="pill grey">⏱ '+ago(n.since)+'</span>':'')+
-  '<span><button class="small" onclick="msgNum(\\''+n.number+'\\')">💬 Message</button> <button class="small ghost" onclick="blockNum(\\''+n.number+'\\')">🚫 Block</button> <button class="small red" onclick="removeNum(\\''+n.number+'\\')">🗑 Remove</button></span></div>';
+  return '<div class="numrow"><div class="numdp">📱</div><div class="numinfo"><b>'+esc(n.number)+'</b><br><span class="pill">● connected</span>'+(n.since?'<span class="pill grey">⏱ '+ago(n.since)+'</span>':'')+'</div>'+
+  '<div class="numbtns"><button class="small" onclick="msgNum(\\''+n.number+'\\')">💬 Message</button> <button class="small ghost" onclick="blockNum(\\''+n.number+'\\')">🚫 Block</button> <button class="small red" onclick="removeNum(\\''+n.number+'\\')">🗑 Remove</button></div></div>';
  }).join(''):'<p class="mut">Abhi koi number connected nahi hai</p>';
  var sys=d.system||{};
  document.getElementById('sys').innerHTML=['Node '+esc(sys.node||'-'),esc(sys.platform||''),(sys.cpus||'-')+' CPU',
