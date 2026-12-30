@@ -13,7 +13,7 @@ cmd({
 }, async (conn, mek, m, { from, userConfig }) => {
   try {
     const OWNER_NUMBER = userConfig?.OWNER_NUMBER || config.OWNER_NUMBER;
-    const OWNER_NAME = userConfig?.OWNER_NAME || config.OWNER_NAME || "𝗔𝗦𝗛𝗨";
+    const OWNER_NAME = config.OWNER_NAME || "𝗔𝗦𝗛𝗨"; // owner naam hamesha config se, purani saved setting QUEEN na aaye
     const TEAM_NAME = "QUEEN-MD TEAM";
 
     await conn.sendPresenceUpdate("composing", from);
