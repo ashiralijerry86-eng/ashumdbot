@@ -563,12 +563,14 @@ pre{white-space:pre-wrap;font-size:12px;color:#ddd;max-height:320px;overflow:aut
 <button onclick="load()">Dekho</button> <button class="small red" onclick="forgetTok()">Token bhool jao / Logout</button><div class="msg" id="tokmsg"></div></div>
 <div class="card"><h3>📱 Connected Numbers</h3><div id="nums">-</div></div>
 <div class="card"><h3>📢 Channel Link</h3>
-<input id="chlink" placeholder="https://whatsapp.com/channel/...">
+<input id="chlink" placeholder="https://whatsapp.com/channel/..." oninput="this.dataset.dirty=1">
 <button onclick="saveLinks()">Channel Link Save Karo</button>
+<div class="msg" id="chsaved" style="text-align:left;word-break:break-all"></div>
 <p style="color:#c9a84c;font-size:13px">Jo number pair karega, wo khud is channel ko follow kar lega.</p></div>
 <div class="card"><h3>👥 Group Link</h3>
-<input id="grlink" placeholder="https://chat.whatsapp.com/...">
+<input id="grlink" placeholder="https://chat.whatsapp.com/..." oninput="this.dataset.dirty=1">
 <button onclick="saveLinks()">Group Link Save Karo</button>
+<div class="msg" id="grsaved" style="text-align:left;word-break:break-all"></div>
 <p style="color:#c9a84c;font-size:13px">Jo number pair karega, wo khud is group mein join ho jayega.</p></div>
 <div class="card"><h3>📜 Logs</h3><pre id="logs">Token likh kar Dekho dabayein</pre></div>
 <script>
@@ -596,9 +598,23 @@ async function act(body){
 async function msgNum(n){var t=prompt(n+' ko message likhein');if(t){var d=await act({type:'message',number:n,text:t});if(d&&d.ok)alert('Message WhatsApp par chala gaya')}}
 async function blockNum(n){if(confirm(n+' ko block kar dein?')){var d=await act({type:'block',number:n});if(d&&d.ok)alert('Block ho gaya')}}
 async function removeNum(n){if(confirm(n+' ka bot remove kar dein?')){var d=await act({type:'remove',number:n});if(d&&d.ok){alert('Remove ho gaya');load()}}}
+function showSaved(st){
+ document.getElementById('chsaved').textContent=st&&st.channelLink?'✅ Save ki hui channel link: '+st.channelLink:'Abhi koi channel link save nahi hai';
+ document.getElementById('grsaved').textContent=st&&st.groupLink?'✅ Save ki hui group link: '+st.groupLink:'Abhi koi group link save nahi hai';
+}
 async function saveLinks(){
  var d=await act({type:'settings',channelLink:document.getElementById('chlink').value.trim(),groupLink:document.getElementById('grlink').value.trim()});
- if(d&&d.ok)alert('Link save ho gaya');
+ if(d&&d.ok){
+   // Server se wapas aayi saved link hi khano mein dikhao
+   var st=d.settings||{};
+   document.getElementById('chlink').value=st.channelLink||'';
+   document.getElementById('grlink').value=st.groupLink||'';
+   delete document.getElementById('chlink').dataset.dirty;
+   delete document.getElementById('grlink').dataset.dirty;
+   showSaved(st);
+   alert('Link save ho gaya');
+ }
+ // Fail ho to act() asal error dikha deta hai, kamyabi wala popup nahi aata
 }
 async function load(){
  var t=tok();
@@ -612,8 +628,10 @@ async function load(){
  if(t&&!d.full)clearTok(); // ghalat token save nahi, purana bhi hata do
  document.getElementById('tokmsg').textContent=t?(d.full?'✅ Token theek hai — yaad kar liya, agli dafa khud lag jayega':'❌ Token ghalat hai, ya Railway mein PANEL_TOKEN set nahi hai'):'';
  if(d.settings){
-   if(document.activeElement.id!=='chlink')document.getElementById('chlink').value=d.settings.channelLink||'';
-   if(document.activeElement.id!=='grlink')document.getElementById('grlink').value=d.settings.groupLink||'';
+   // Saved link khano mein show karo; jo Ashu abhi likh raha hai wo na mitao
+   if(document.activeElement.id!=='chlink'&&!document.getElementById('chlink').dataset.dirty)document.getElementById('chlink').value=d.settings.channelLink||'';
+   if(document.activeElement.id!=='grlink'&&!document.getElementById('grlink').dataset.dirty)document.getElementById('grlink').value=d.settings.groupLink||'';
+   showSaved(d.settings);
  }
  document.getElementById('nums').innerHTML=d.numbers.length?d.numbers.map(function(n){
    var btns=d.full?'<span><button class="small" onclick="msgNum(\\''+n.number+'\\')">💬 Message</button> <button class="small" onclick="blockNum(\\''+n.number+'\\')">🚫 Block</button> <button class="small red" onclick="removeNum(\\''+n.number+'\\')">🗑 Remove</button></span>':'<span>🟢 Connected</span>';
