@@ -23,14 +23,60 @@ function run(args, timeout = 120000) {
 }
 
 // Reply (quoted) ya caption wali video -> { node, download } warna null.
-function findVideo(m) {
-    const q = m && m.quoted;
-    if (q && (q.mtype === 'videoMessage' || (q.mtype === 'documentMessage' && /^video\//i.test(q.mimetype || ''))) && typeof q.download === 'function') {
-        return { node: q, download: () => q.download() };
+// Queen mein quoted kabhi m.quoted mein nahi banta, kabhi ephemeral /
+// documentWithCaption lapait mein aata hai — dono raste check karo
+// (anti-vv wala proven tareeqa), warna asal video par bhi mana kar deta hai.
+function unwrapMsg(msg) {
+    let cur = msg;
+    for (let i = 0; i < 5 && cur; i++) {
+        const inner = cur.ephemeralMessage?.message ||
+            cur.viewOnceMessage?.message ||
+            cur.viewOnceMessageV2?.message ||
+            cur.viewOnceMessageV2Extension?.message ||
+            cur.documentWithCaptionMessage?.message;
+        if (!inner) break;
+        cur = inner;
     }
+    return cur;
+}
+function videoFromRaw(conn, raw) {
+    const inner = unwrapMsg(raw);
+    if (!inner) return null;
+    const node = inner.videoMessage ||
+        (inner.documentMessage && /^video\//i.test(inner.documentMessage.mimetype || '') ? inner.documentMessage : null);
+    if (!node) return null;
+    const mtype = inner.videoMessage ? 'videoMessage' : 'documentMessage';
+    return {
+        node,
+        download: () => conn.downloadMediaMessage({ message: inner, mtype })
+    };
+}
+function findVideo(conn, mek, m) {
+    const q = m && m.quoted;
+    if (q) {
+        // m.quoted ke andar asal message ho to wahi sab se pakka hai.
+        const fromRaw = q.message ? videoFromRaw(conn, q.message) : null;
+        if (fromRaw) return fromRaw;
+        const mime = q.mimetype || (q.msg && q.msg.mimetype) || '';
+        if ((q.mtype === 'videoMessage' || (q.mtype === 'documentMessage' && /^video\//i.test(mime))) && typeof q.download === 'function') {
+            return { node: q.msg || q, download: () => q.download() };
+        }
+    }
+    // m.quoted na bana ho to mek ke contextInfo se quotedMessage nikalo.
+    const msg = unwrapMsg(mek && mek.message) || {};
+    const ctx = msg.extendedTextMessage?.contextInfo ||
+        msg.imageMessage?.contextInfo ||
+        msg.videoMessage?.contextInfo ||
+        msg.documentMessage?.contextInfo || {};
+    if (ctx.quotedMessage) {
+        const fromCtx = videoFromRaw(conn, ctx.quotedMessage);
+        if (fromCtx) return fromCtx;
+    }
+    // Caption mein .audios likha ho to yehi message video hai.
     if (m && m.mtype === 'videoMessage' && typeof m.download === 'function') {
         return { node: m.msg || {}, download: () => m.download() };
     }
+    if (msg.videoMessage) return videoFromRaw(conn, msg);
     return null;
 }
 
@@ -142,9 +188,9 @@ cmd({
     use: '.audios (video par reply)',
     filename: __filename
 }, async (conn, mek, m, { from, reply }) => {
-    const video = findVideo(m);
+    const video = findVideo(conn, mek, m);
     if (!video) {
-        return reply('🧩 Kisi *video* par reply karke `.audios` likho, awaaz wala sticker ban jayega — sticker par tap karne se video ki awaaz bajegi.\n\nMisal: video ko reply karo → `.audios`');
+        return reply('🧩 Pehle *asal video* bhejo, phir us video par reply karke `.audios` likho, awaaz wala sticker ban jayega.\n\nLink ya text wale message par sticker nahi banta.');
     }
     const dir = path.join(os.tmpdir(), 'queen-audios-' + crypto.randomBytes(5).toString('hex'));
     fs.mkdirSync(dir, { recursive: true });
