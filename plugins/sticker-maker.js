@@ -6,7 +6,7 @@ const crypto = require('crypto');
 
 cmd({
     pattern: 'sticker',
-    alias: ['s', 'vsticker', 'gsticker', 'g2s', 'gs', 'v2s', 'vs'],
+    alias: ['s', 'gsticker', 'g2s', 'gs', 'v2s', 'vs'],
     desc: 'Create stickers from images, videos, GIFs with custom pack names',
     category: 'tools',
     react: '⚡',
