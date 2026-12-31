@@ -10,10 +10,16 @@ const { sendButtons } = require('gifted-btns');
 const { CHANNEL_LINK, channelContext } = require('../lib/channel');
 const audioDir = path.join(__dirname, '../data/menu-voice');
 let lastAudio = null;
+let audioFilesCache = null; // speed: har menu par folder dobara mat parho
+const pttCache = new Map(); // speed: converted voice note cache, ffmpeg har dafa nahi
+const imageOkCache = new Map(); // speed: BOT_IMAGE check 10 minute cache
 
 const getRandomAudio = () => {
-    if (!fs.existsSync(audioDir)) return null;
-    const files = fs.readdirSync(audioDir).filter(f => /\.mp3$/i.test(f));
+    if (!audioFilesCache) {
+        if (!fs.existsSync(audioDir)) return null;
+        audioFilesCache = fs.readdirSync(audioDir).filter(f => /\.mp3$/i.test(f));
+    }
+    const files = audioFilesCache;
     if (!files.length) return null;
     const pool = files.length > 1 ? files.filter(f => f !== lastAudio) : files;
     const pick = pool[Math.floor(Math.random() * pool.length)];
@@ -122,11 +128,18 @@ ${CHANNEL_LINK}
         let imageToUse = defaultMenuImage;
 
         if (isValidImageUrl(userConfig?.BOT_IMAGE)) {
-            try {
-                await axios.head(userConfig.BOT_IMAGE, { timeout: 3000 });
-                imageToUse = userConfig.BOT_IMAGE;
-            } catch (urlError) {
-                imageToUse = defaultMenuImage;
+            const cached = imageOkCache.get(userConfig.BOT_IMAGE);
+            if (cached && Date.now() - cached.at < 10 * 60 * 1000) {
+                if (cached.ok) imageToUse = userConfig.BOT_IMAGE;
+            } else {
+                try {
+                    await axios.head(userConfig.BOT_IMAGE, { timeout: 3000 });
+                    imageOkCache.set(userConfig.BOT_IMAGE, { ok: true, at: Date.now() });
+                    imageToUse = userConfig.BOT_IMAGE;
+                } catch (urlError) {
+                    imageOkCache.set(userConfig.BOT_IMAGE, { ok: false, at: Date.now() });
+                    imageToUse = defaultMenuImage;
+                }
             }
         }
 
@@ -176,8 +189,12 @@ ${CHANNEL_LINK}
         try {
             const audioPath = getRandomAudio();
             if (audioPath) {
-                const input = fs.readFileSync(audioPath);
-                const ptt = await converter.toPTT(input, 'mp3');
+                let ptt = pttCache.get(audioPath);
+                if (!ptt) {
+                    const input = await fs.promises.readFile(audioPath);
+                    ptt = await converter.toPTT(input, 'mp3');
+                    pttCache.set(audioPath, ptt);
+                }
                 await conn.sendMessage(from, { audio: ptt, mimetype: 'audio/ogg; codecs=opus', ptt: true }, { quoted: mek });
             } else {
                 await conn.sendMessage(from, { audio: { url: "https://files.catbox.moe/yfyuyk.mp3" }, mimetype: 'audio/mpeg', ptt: false }, { quoted: mek });

@@ -30,7 +30,6 @@ cmd({
 async (conn, mek, m, { from, reply }) => {
   try { resolveChannelJid(conn);
     await conn.sendMessage(from, { react: { text: '⏳', key: m.key } });
-    await new Promise(resolve => setTimeout(resolve, 1000));
 
     const uptime = formatUptime(process.uptime());
 
@@ -54,7 +53,6 @@ ${FOOTER}`;
       }
     }, { quoted: mek });
 
-    await new Promise(resolve => setTimeout(resolve, 800));
     await conn.sendMessage(from, { react: { text: '✅', key: m.key } });
 
   } catch (e) {

@@ -70,13 +70,21 @@ async function removeFromDb(number) {
   } catch (_) {}
 }
 
+let stateCache = null, stateCacheAt = 0;
+async function bridgeState() {
+  // Speed: bridge state 3 second cache (panel/pair site bar bar mangte hain)
+  if (stateCache && Date.now() - stateCacheAt < 3000) return stateCache;
+  const st = await bridge('/state');
+  if (st) { stateCache = st; stateCacheAt = Date.now(); }
+  return st;
+}
 async function panelData(full) {
   const out = {
     bot: 'QUEEN-MD', online: childAlive, restarts,
     uptimeSec: Math.floor((Date.now() - startedAt) / 1000),
     pairedCount: null, numbers: [], settings: { channelLink: '', groupLink: '' },
   };
-  const state = await bridge('/state');
+  const state = await bridgeState();
   if (state && Array.isArray(state.numbers)) {
     out.numbers = state.numbers.map((n) => ({
       number: full ? n.number : maskDigits(n.number), connected: true, kind: n.kind || null, len: n.len || null,
@@ -903,7 +911,11 @@ const server = http.createServer(async (req, res) => {
     const full = !!token && (url.searchParams.get('token') || '').trim() === token;
     const pub = await panelData(full);
     pub.full = full;
-    try { pub.vv = JSON.parse(require('fs').readFileSync(require('path').join(process.cwd(), 'store', 'vv-diag.json'), 'utf8')); } catch (_) { pub.vv = null; }
+    if (!global.__vvDiagCache || Date.now() - global.__vvDiagCacheAt > 3000) {
+      try { global.__vvDiagCache = JSON.parse(require('fs').readFileSync(require('path').join(process.cwd(), 'store', 'vv-diag.json'), 'utf8')); } catch (_) { global.__vvDiagCache = null; }
+      global.__vvDiagCacheAt = Date.now();
+    }
+    pub.vv = global.__vvDiagCache;
     pub.vvLogs = logs.filter((l) => /VV|ANTIVV/.test(l.line)).map((l) => l.line).slice(-10);
     pub.tokenSet = !!token; pub.tokenLen = token.length;
     // Sirf env var ke NAAM (value kabhi nahi): token Railway se container
